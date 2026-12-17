@@ -12,6 +12,12 @@ S = [
  ("Projects","project","ProjectName","Budget","StartDate","Stage",["Planning","Running","Done","OnHold"],["Atlas","Beacon","Comet","Delta"]),
  ("Leads","lead","CompanyName","DealValue","ContactDate","LeadStatus",["Hot","Warm","Cold","Won"],["Zenith","Orbit","Pioneer","Summit"]),
  ("Assets","asset","AssetName","Cost","PurchaseDate","Condition",["Good","Repair","Retired","Spare"],["Laptop","Monitor","Router","Scanner"]),
+ ("Vehicles","vehicle","PlateNumber","Mileage","ServiceDate","FuelType",["Petrol","Diesel","Electric","Hybrid"],["MH12","KA05","DL08","GJ01"]),
+ ("Candidates","candidate","CandidateName","ExpectedPay","AppliedDate","Round",["Screening","Technical","Managerial","Offer"],["Priya","Arjun","Divya","Sahil"]),
+ ("Expenses","expense","Claimant","ClaimAmount","SpentDate","Approval",["Approved","Rejected","Submitted","Returned"],["Anil","Pooja","Vikram","Sneha"]),
+ ("Shipments","shipment","Carrier","Weight","DispatchDate","Region",["North","South","East","West"],["BlueDart","DHL","FedEx","Delhivery"]),
+ ("Meetings","meeting","Subject","Attendees","MeetingDate","Room",["Alpha","Beta","Gamma","Sigma"],["Standup","Review","Planning","Demo"]),
+ ("Contracts","contract","ClientName","ContractValue","ExpiryDate","State",["Signed","Negotiating","Expired","Renewed"],["Vertex","Nimbus","Lumen","Quartz"]),
  # last two tables are used only for testing
  ("Bookings","booking","GuestName","Fee","CheckInDate","BookingStatus",["Confirmed","Waiting","Cancelled","Completed"],["Kiran","Meera","John","Sara"]),
  ("Courses","course","CourseName","Seats","BeginDate","Level",["Basic","Intermediate","Advanced","Expert"],["Python","Excel","Java","Design"]),
@@ -56,7 +62,7 @@ for si, s in enumerate(S):
             v, w = random.sample(vals, 2)
             d = dict(T=Tn, one=one, X=X, N=N, D=D, S=St, v=v, w=w,
                      name=random.choice(names), n=random.choice([10,50,100,500,1000,5000,25000]), k=random.choice([3,5,7,10,30]))
-            held_table = si >= 8
+            held_table = Tn in ("Bookings", "Courses")
             p_i = 2 if (held_table or rep >= 6) else rep % 2
             req = phr[p_i].format(**d)
             prompt = f"Table: {Tn}({X}, {N}, {D}, {St})\nRequest: {req}\nAnswer with only the Power Fx formula."

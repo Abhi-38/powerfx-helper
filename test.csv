@@ -1,112 +1,112 @@
 prompt,completion,intent
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: I only want Waiting Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Waiting"")",filter_eq
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: I only want Basic Courses (column Level)
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Basic"")",filter_eq
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: I only want Completed Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Completed"")",filter_eq
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: I only want Advanced Courses (column Level)
 Answer with only the Power Fx formula.","Filter(Courses, Level = ""Advanced"")",filter_eq
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Which Bookings have Fee over 1000?
-Answer with only the Power Fx formula.","Filter(Bookings, Fee > 1000)",filter_gt
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Which Bookings have Fee over 5000?
-Answer with only the Power Fx formula.","Filter(Bookings, Fee > 5000)",filter_gt
+Request: I only want Cancelled Bookings (column BookingStatus)
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Cancelled"")",filter_eq
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Which Courses have Seats over 10?
-Answer with only the Power Fx formula.","Filter(Courses, Seats > 10)",filter_gt
+Request: I only want Expert Courses (column Level)
+Answer with only the Power Fx formula.","Filter(Courses, Level = ""Expert"")",filter_eq
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: I only want Confirmed Bookings (column BookingStatus)
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Confirmed"")",filter_eq
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Which Courses have Seats over 5000?
+Answer with only the Power Fx formula.","Filter(Courses, Seats > 5000)",filter_gt
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Which Courses have Seats over 25000?
 Answer with only the Power Fx formula.","Filter(Courses, Seats > 25000)",filter_gt
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: I need Courses that have Level Expert and a Seats of at least 50
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Expert"" && Seats >= 50)",filter_two
+Request: Which Courses have Seats over 100?
+Answer with only the Power Fx formula.","Filter(Courses, Seats > 100)",filter_gt
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Which Courses have Seats over 50?
+Answer with only the Power Fx formula.","Filter(Courses, Seats > 50)",filter_gt
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: I need Bookings that have BookingStatus Waiting and a Fee of at least 25000
-Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Waiting"" && Fee >= 25000)",filter_two
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: I need Courses that have Level Expert and a Seats of at least 5000
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Expert"" && Seats >= 5000)",filter_two
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: I need Courses that have Level Intermediate and a Seats of at least 50
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Intermediate"" && Seats >= 50)",filter_two
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: List Courses whose Level is one of Advanced, Intermediate
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Advanced"" || Level = ""Intermediate"")",filter_or
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: List Courses whose Level is one of Basic, Intermediate
-Answer with only the Power Fx formula.","Filter(Courses, Level = ""Basic"" || Level = ""Intermediate"")",filter_or
+Request: I need Bookings that have BookingStatus Confirmed and a Fee of at least 10
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Confirmed"" && Fee >= 10)",filter_two
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: List Bookings whose BookingStatus is one of Cancelled, Waiting
-Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Cancelled"" || BookingStatus = ""Waiting"")",filter_or
+Request: I need Bookings that have BookingStatus Waiting and a Fee of at least 5000
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Waiting"" && Fee >= 5000)",filter_two
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: I need Bookings that have BookingStatus Completed and a Fee of at least 25000
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Completed"" && Fee >= 25000)",filter_two
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: I need Courses that have Level Expert and a Seats of at least 100
+Answer with only the Power Fx formula.","Filter(Courses, Level = ""Expert"" && Seats >= 100)",filter_two
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: List Courses whose Level is one of Intermediate, Expert
 Answer with only the Power Fx formula.","Filter(Courses, Level = ""Intermediate"" || Level = ""Expert"")",filter_or
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: List Bookings whose BookingStatus is one of Confirmed, Completed
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Confirmed"" || BookingStatus = ""Completed"")",filter_or
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: List Bookings whose BookingStatus is one of Confirmed, Waiting
+Answer with only the Power Fx formula.","Filter(Bookings, BookingStatus = ""Confirmed"" || BookingStatus = ""Waiting"")",filter_or
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: List Courses whose Level is one of Expert, Intermediate
+Answer with only the Power Fx formula.","Filter(Courses, Level = ""Expert"" || Level = ""Intermediate"")",filter_or
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Look up the booking with GuestName Sara
+Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""Sara"")",lookup
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Look up the course with CourseName Python
 Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Python"")",lookup
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Look up the booking with GuestName Meera
-Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""Meera"")",lookup
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Look up the course with CourseName Excel
-Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Excel"")",lookup
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Look up the booking with GuestName Kiran
-Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""Kiran"")",lookup
+Request: Look up the course with CourseName Java
+Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Java"")",lookup
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: From Courses, return only Seats for CourseName Design
-Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Design"").Seats",lookup_col
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: From Bookings, return only Fee for GuestName John
-Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""John"").Fee",lookup_col
+Request: Look up the course with CourseName Design
+Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Design"")",lookup
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: From Courses, return only Seats for CourseName Java
-Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Java"").Seats",lookup_col
+Request: From Courses, return only Seats for CourseName Excel
+Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Excel"").Seats",lookup_col
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: From Bookings, return only Fee for GuestName Sara
 Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""Sara"").Fee",lookup_col
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Give me the number of Basic Courses (column Level)
-Answer with only the Power Fx formula.","CountRows(Filter(Courses, Level = ""Basic""))",count
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Give me the number of Completed Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","CountRows(Filter(Bookings, BookingStatus = ""Completed""))",count
+Request: From Bookings, return only Fee for GuestName Kiran
+Answer with only the Power Fx formula.","LookUp(Bookings, GuestName = ""Kiran"").Fee",lookup_col
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: From Courses, return only Seats for CourseName Python
+Answer with only the Power Fx formula.","LookUp(Courses, CourseName = ""Python"").Seats",lookup_col
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Give me the number of Expert Courses (column Level)
+Answer with only the Power Fx formula.","CountRows(Filter(Courses, Level = ""Expert""))",count
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Give me the number of Cancelled Bookings (column BookingStatus)
+Answer with only the Power Fx formula.","CountRows(Filter(Bookings, BookingStatus = ""Cancelled""))",count
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Give me the number of Waiting Bookings (column BookingStatus)
+Answer with only the Power Fx formula.","CountRows(Filter(Bookings, BookingStatus = ""Waiting""))",count
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Give me the number of Intermediate Courses (column Level)
 Answer with only the Power Fx formula.","CountRows(Filter(Courses, Level = ""Intermediate""))",count
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Give me the number of Confirmed Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","CountRows(Filter(Bookings, BookingStatus = ""Confirmed""))",count
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: What is the sum of Fee across Bookings with BookingStatus Waiting?
-Answer with only the Power Fx formula.","Sum(Filter(Bookings, BookingStatus = ""Waiting""), Fee)",sum
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: What is the sum of Seats across Courses with Level Basic?
 Answer with only the Power Fx formula.","Sum(Filter(Courses, Level = ""Basic""), Seats)",sum
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: What is the sum of Fee across Bookings with BookingStatus Completed?
 Answer with only the Power Fx formula.","Sum(Filter(Bookings, BookingStatus = ""Completed""), Fee)",sum
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: What is the sum of Fee across Bookings with BookingStatus Cancelled?
+Answer with only the Power Fx formula.","Sum(Filter(Bookings, BookingStatus = ""Cancelled""), Fee)",sum
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: What is the sum of Seats across Courses with Level Intermediate?
-Answer with only the Power Fx formula.","Sum(Filter(Courses, Level = ""Intermediate""), Seats)",sum
+Request: What is the sum of Seats across Courses with Level Expert?
+Answer with only the Power Fx formula.","Sum(Filter(Courses, Level = ""Expert""), Seats)",sum
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Across every booking, work out the typical (average) Fee
 Answer with only the Power Fx formula.","Average(Bookings, Fee)",avg
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Across every course, work out the typical (average) Seats
 Answer with only the Power Fx formula.","Average(Courses, Seats)",avg
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Find the biggest Fee value in Bookings
-Answer with only the Power Fx formula.","Max(Bookings, Fee)",max
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Find the biggest Seats value in Courses
 Answer with only the Power Fx formula.","Max(Courses, Seats)",max
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Find the biggest Fee value in Bookings
+Answer with only the Power Fx formula.","Max(Bookings, Fee)",max
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: List Bookings with the largest Fee first
 Answer with only the Power Fx formula.","Sort(Bookings, Fee, SortOrder.Descending)",sort
@@ -114,23 +114,23 @@ Answer with only the Power Fx formula.","Sort(Bookings, Fee, SortOrder.Descendin
 Request: List Courses with the largest Seats first
 Answer with only the Power Fx formula.","Sort(Courses, Seats, SortOrder.Descending)",sort
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Which 30 Courses rank highest on Seats?
-Answer with only the Power Fx formula.","FirstN(Sort(Courses, Seats, SortOrder.Descending), 30)",top
-"Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Which 5 Courses rank highest on Seats?
 Answer with only the Power Fx formula.","FirstN(Sort(Courses, Seats, SortOrder.Descending), 5)",top
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Which 7 Bookings rank highest on Fee?
 Answer with only the Power Fx formula.","FirstN(Sort(Bookings, Fee, SortOrder.Descending), 7)",top
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Which 3 Bookings rank highest on Fee?
-Answer with only the Power Fx formula.","FirstN(Sort(Bookings, Fee, SortOrder.Descending), 3)",top
+Request: Which 10 Bookings rank highest on Fee?
+Answer with only the Power Fx formula.","FirstN(Sort(Bookings, Fee, SortOrder.Descending), 10)",top
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: As the user types in txtSearch, keep Courses whose CourseName includes it
-Answer with only the Power Fx formula.","Filter(Courses, txtSearch.Text in CourseName)",search
+Request: Which 10 Courses rank highest on Seats?
+Answer with only the Power Fx formula.","FirstN(Sort(Courses, Seats, SortOrder.Descending), 10)",top
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: As the user types in txtSearch, keep Bookings whose GuestName includes it
 Answer with only the Power Fx formula.","Filter(Bookings, txtSearch.Text in GuestName)",search
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: As the user types in txtSearch, keep Courses whose CourseName includes it
+Answer with only the Power Fx formula.","Filter(Courses, txtSearch.Text in CourseName)",search
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Prefix match on CourseName of Courses using txtSearch
 Answer with only the Power Fx formula.","Filter(Courses, StartsWith(CourseName, txtSearch.Text))",starts
@@ -138,53 +138,53 @@ Answer with only the Power Fx formula.","Filter(Courses, StartsWith(CourseName, 
 Request: Prefix match on GuestName of Bookings using txtSearch
 Answer with only the Power Fx formula.","Filter(Bookings, StartsWith(GuestName, txtSearch.Text))",starts
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Insert into Bookings a record with Fee 1000 and GuestName Sara
-Answer with only the Power Fx formula.","Patch(Bookings, Defaults(Bookings), {GuestName: ""Sara"", Fee: 1000})",create
+Request: Insert into Bookings a record with Fee 25000 and GuestName Kiran
+Answer with only the Power Fx formula.","Patch(Bookings, Defaults(Bookings), {GuestName: ""Kiran"", Fee: 25000})",create
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Insert into Courses a record with Seats 5000 and CourseName Excel
+Answer with only the Power Fx formula.","Patch(Courses, Defaults(Courses), {CourseName: ""Excel"", Seats: 5000})",create
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Insert into Courses a record with Seats 100 and CourseName Design
+Answer with only the Power Fx formula.","Patch(Courses, Defaults(Courses), {CourseName: ""Design"", Seats: 100})",create
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Insert into Bookings a record with Fee 500 and GuestName John
 Answer with only the Power Fx formula.","Patch(Bookings, Defaults(Bookings), {GuestName: ""John"", Fee: 500})",create
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Insert into Bookings a record with Fee 50 and GuestName Meera
-Answer with only the Power Fx formula.","Patch(Bookings, Defaults(Bookings), {GuestName: ""Meera"", Fee: 50})",create
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Insert into Courses a record with Seats 25000 and CourseName Java
-Answer with only the Power Fx formula.","Patch(Courses, Defaults(Courses), {CourseName: ""Java"", Seats: 25000})",create
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Update Bookings: the galMain selection should get BookingStatus Completed
-Answer with only the Power Fx formula.","Patch(Bookings, galMain.Selected, {BookingStatus: ""Completed""})",update
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Update Courses: the galMain selection should get Level Intermediate
-Answer with only the Power Fx formula.","Patch(Courses, galMain.Selected, {Level: ""Intermediate""})",update
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Update Courses: the galMain selection should get Level Advanced
 Answer with only the Power Fx formula.","Patch(Courses, galMain.Selected, {Level: ""Advanced""})",update
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Update Bookings: the galMain selection should get BookingStatus Confirmed
-Answer with only the Power Fx formula.","Patch(Bookings, galMain.Selected, {BookingStatus: ""Confirmed""})",update
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Every Confirmed booking (column BookingStatus) should now be Waiting in Bookings
-Answer with only the Power Fx formula.","UpdateIf(Bookings, BookingStatus = ""Confirmed"", {BookingStatus: ""Waiting""})",updateif
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Every Waiting booking (column BookingStatus) should now be Cancelled in Bookings
-Answer with only the Power Fx formula.","UpdateIf(Bookings, BookingStatus = ""Waiting"", {BookingStatus: ""Cancelled""})",updateif
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Every Completed booking (column BookingStatus) should now be Waiting in Bookings
-Answer with only the Power Fx formula.","UpdateIf(Bookings, BookingStatus = ""Completed"", {BookingStatus: ""Waiting""})",updateif
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Every Expert course (column Level) should now be Intermediate in Courses
-Answer with only the Power Fx formula.","UpdateIf(Courses, Level = ""Expert"", {Level: ""Intermediate""})",updateif
+Request: Update Courses: the galMain selection should get Level Basic
+Answer with only the Power Fx formula.","Patch(Courses, galMain.Selected, {Level: ""Basic""})",update
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Update Courses: the galMain selection should get Level Intermediate
+Answer with only the Power Fx formula.","Patch(Courses, galMain.Selected, {Level: ""Intermediate""})",update
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Get rid of the Waiting records in Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","RemoveIf(Bookings, BookingStatus = ""Waiting"")",removeif
+Request: Update Bookings: the galMain selection should get BookingStatus Waiting
+Answer with only the Power Fx formula.","Patch(Bookings, galMain.Selected, {BookingStatus: ""Waiting""})",update
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Every Expert course (column Level) should now be Basic in Courses
+Answer with only the Power Fx formula.","UpdateIf(Courses, Level = ""Expert"", {Level: ""Basic""})",updateif
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Every Waiting booking (column BookingStatus) should now be Completed in Bookings
+Answer with only the Power Fx formula.","UpdateIf(Bookings, BookingStatus = ""Waiting"", {BookingStatus: ""Completed""})",updateif
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Every Cancelled booking (column BookingStatus) should now be Completed in Bookings
+Answer with only the Power Fx formula.","UpdateIf(Bookings, BookingStatus = ""Cancelled"", {BookingStatus: ""Completed""})",updateif
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Every Expert course (column Level) should now be Advanced in Courses
+Answer with only the Power Fx formula.","UpdateIf(Courses, Level = ""Expert"", {Level: ""Advanced""})",updateif
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Get rid of the Intermediate records in Courses (column Level)
 Answer with only the Power Fx formula.","RemoveIf(Courses, Level = ""Intermediate"")",removeif
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Get rid of the Cancelled records in Bookings (column BookingStatus)
 Answer with only the Power Fx formula.","RemoveIf(Bookings, BookingStatus = ""Cancelled"")",removeif
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Get rid of the Expert records in Courses (column Level)
+Answer with only the Power Fx formula.","RemoveIf(Courses, Level = ""Expert"")",removeif
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Get rid of the Confirmed records in Bookings (column BookingStatus)
-Answer with only the Power Fx formula.","RemoveIf(Bookings, BookingStatus = ""Confirmed"")",removeif
+Request: Get rid of the Waiting records in Bookings (column BookingStatus)
+Answer with only the Power Fx formula.","RemoveIf(Bookings, BookingStatus = ""Waiting"")",removeif
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Erase whatever is highlighted in galMain out of Bookings
 Answer with only the Power Fx formula.","Remove(Bookings, galMain.Selected)",remove_sel
@@ -195,14 +195,14 @@ Answer with only the Power Fx formula.","Remove(Courses, galMain.Selected)",remo
 Request: Cache the Bookings whose BookingStatus is Waiting in colData from scratch
 Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Bookings, BookingStatus = ""Waiting""))",collect
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Cache the Courses whose Level is Intermediate in colData from scratch
-Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Courses, Level = ""Intermediate""))",collect
+Request: Cache the Courses whose Level is Expert in colData from scratch
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Courses, Level = ""Expert""))",collect
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Cache the Bookings whose BookingStatus is Completed in colData from scratch
-Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Bookings, BookingStatus = ""Completed""))",collect
+Request: Cache the Bookings whose BookingStatus is Confirmed in colData from scratch
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Bookings, BookingStatus = ""Confirmed""))",collect
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Cache the Courses whose Level is Advanced in colData from scratch
-Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Courses, Level = ""Advanced""))",collect
+Request: Cache the Courses whose Level is Basic in colData from scratch
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Courses, Level = ""Basic""))",collect
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Which different Level values exist in Courses?
 Answer with only the Power Fx formula.","Distinct(Courses, Level)",distinct
@@ -215,24 +215,24 @@ Answer with only the Power Fx formula.","Concat(Courses, CourseName, "", "")",co
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Put every GuestName in Bookings on a single line separated by commas
 Answer with only the Power Fx formula.","Concat(Bookings, GuestName, "", "")",concat
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Which Courses have a BeginDate earlier than today?
+Answer with only the Power Fx formula.","Filter(Courses, BeginDate < Today())",overdue
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Which Bookings have a CheckInDate earlier than today?
 Answer with only the Power Fx formula.","Filter(Bookings, CheckInDate < Today())",overdue
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Which Courses have a BeginDate earlier than today?
-Answer with only the Power Fx formula.","Filter(Courses, BeginDate < Today())",overdue
+Request: Courses from the previous 10 days based on BeginDate
+Answer with only the Power Fx formula.","Filter(Courses, BeginDate >= DateAdd(Today(), -10, TimeUnit.Days) && BeginDate <= Today())",lastdays
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Bookings from the previous 7 days based on CheckInDate
+Answer with only the Power Fx formula.","Filter(Bookings, CheckInDate >= DateAdd(Today(), -7, TimeUnit.Days) && CheckInDate <= Today())",lastdays
 "Table: Courses(CourseName, Seats, BeginDate, Level)
 Request: Courses from the previous 3 days based on BeginDate
 Answer with only the Power Fx formula.","Filter(Courses, BeginDate >= DateAdd(Today(), -3, TimeUnit.Days) && BeginDate <= Today())",lastdays
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Courses from the previous 7 days based on BeginDate
-Answer with only the Power Fx formula.","Filter(Courses, BeginDate >= DateAdd(Today(), -7, TimeUnit.Days) && BeginDate <= Today())",lastdays
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Courses from the previous 5 days based on BeginDate
-Answer with only the Power Fx formula.","Filter(Courses, BeginDate >= DateAdd(Today(), -5, TimeUnit.Days) && BeginDate <= Today())",lastdays
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Bookings from the previous 10 days based on CheckInDate
-Answer with only the Power Fx formula.","Filter(Bookings, CheckInDate >= DateAdd(Today(), -10, TimeUnit.Days) && CheckInDate <= Today())",lastdays
+Request: Courses from the previous 30 days based on BeginDate
+Answer with only the Power Fx formula.","Filter(Courses, BeginDate >= DateAdd(Today(), -30, TimeUnit.Days) && BeginDate <= Today())",lastdays
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Count the days remaining to the CheckInDate of the galMain selection
 Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.CheckInDate, TimeUnit.Days)",daysleft
@@ -240,17 +240,17 @@ Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.Chec
 Request: Count the days remaining to the BeginDate of the galMain selection
 Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.BeginDate, TimeUnit.Days)",daysleft
 "Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Text should read High for ThisItem Seats greater than 100 and Low if not
-Answer with only the Power Fx formula.","If(ThisItem.Seats > 100, ""High"", ""Low"")",label
+Request: Text should read High for ThisItem Seats greater than 500 and Low if not
+Answer with only the Power Fx formula.","If(ThisItem.Seats > 500, ""High"", ""Low"")",label
+"Table: Courses(CourseName, Seats, BeginDate, Level)
+Request: Text should read High for ThisItem Seats greater than 25000 and Low if not
+Answer with only the Power Fx formula.","If(ThisItem.Seats > 25000, ""High"", ""Low"")",label
+"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
+Request: Text should read High for ThisItem Fee greater than 25000 and Low if not
+Answer with only the Power Fx formula.","If(ThisItem.Fee > 25000, ""High"", ""Low"")",label
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Text should read High for ThisItem Fee greater than 10 and Low if not
 Answer with only the Power Fx formula.","If(ThisItem.Fee > 10, ""High"", ""Low"")",label
-"Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
-Request: Text should read High for ThisItem Fee greater than 100 and Low if not
-Answer with only the Power Fx formula.","If(ThisItem.Fee > 100, ""High"", ""Low"")",label
-"Table: Courses(CourseName, Seats, BeginDate, Level)
-Request: Text should read High for ThisItem Seats greater than 50 and Low if not
-Answer with only the Power Fx formula.","If(ThisItem.Seats > 50, ""High"", ""Low"")",label
 "Table: Bookings(GuestName, Fee, CheckInDate, BookingStatus)
 Request: Do not move to scrDone unless txtName is filled; notify an error if missing
 Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
