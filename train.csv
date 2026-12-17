@@ -1,0 +1,2482 @@
+prompt,completion,intent
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Bulk update Leads: LeadStatus Cold becomes Warm
+Answer with only the Power Fx formula.","UpdateIf(Leads, LeadStatus = ""Cold"", {LeadStatus: ""Warm""})",updateif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Bulk update Assets: Condition Spare becomes Retired
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Spare"", {Condition: ""Retired""})",updateif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects where StartDate is before today
+Answer with only the Power Fx formula.","Filter(Projects, StartDate < Today())",overdue
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the unique Status values from Orders
+Answer with only the Power Fx formula.","Distinct(Orders, Status)",distinct
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Days between today and the JoinDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.JoinDate, TimeUnit.Days)",daysleft
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Mark the project selected in galMain as Running (column Stage of Projects)
+Answer with only the Power Fx formula.","Patch(Projects, galMain.Selected, {Stage: ""Running""})",update
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Join all AssetName values of Assets with commas
+Answer with only the Power Fx formula.","Concat(Assets, AssetName, "", "")",concat
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Total PriorityScore of Tickets where Status is Resolved
+Answer with only the Power Fx formula.","Sum(Filter(Tickets, Status = ""Resolved""), PriorityScore)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Find the first product where ProductName is Chair
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Chair"")",lookup
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show all Invoices where PaymentStatus is Overdue
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"")",filter_eq
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Remove the employee chosen in galMain from Employees
+Answer with only the Power Fx formula.","Remove(Employees, galMain.Selected)",remove_sel
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: If Amount of ThisItem is above 25000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 25000, ""High"", ""Low"")",label
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the Projects with Stage equal to Planning
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Planning"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Delete all Tickets where Status is Closed
+Answer with only the Power Fx formula.","RemoveIf(Tickets, Status = ""Closed"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: List distinct Status in Tickets
+Answer with only the Power Fx formula.","Distinct(Tickets, Status)",distinct
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Sort Products by Price from high to low
+Answer with only the Power Fx formula.","Sort(Products, Price, SortOrder.Descending)",sort
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Delete all Invoices where PaymentStatus is Unpaid
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Unpaid"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Sort Invoices by Total from high to low
+Answer with only the Power Fx formula.","Sort(Invoices, Total, SortOrder.Descending)",sort
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with OrderDate in the last 10 days
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate >= DateAdd(Today(), -10, TimeUnit.Days) && OrderDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Save all New Tickets (column Status) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Tickets, Status = ""New""))",collect
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Create a new project with ProjectName Atlas and Budget 100
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Atlas"", Budget: 100})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get one asset whose AssetName equals Monitor
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Monitor"")",lookup
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Days between today and the ContactDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.ContactDate, TimeUnit.Days)",daysleft
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Bulk update Products: Category Toys becomes Grocery
+Answer with only the Power Fx formula.","UpdateIf(Products, Category = ""Toys"", {Category: ""Grocery""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Remove every lead with LeadStatus Hot from Leads
+Answer with only the Power Fx formula.","RemoveIf(Leads, LeadStatus = ""Hot"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products with LaunchDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate >= DateAdd(Today(), -7, TimeUnit.Days) && LaunchDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Create a new ticket with Title Network and PriorityScore 5000
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Network"", PriorityScore: 5000})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with StartDate in the last 30 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -30, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: If Salary of ThisItem is above 10 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Salary > 10, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices with Total above 500
+Answer with only the Power Fx formula.","Filter(Invoices, Total > 500)",filter_gt
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees whose JoinDate has already passed
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate < Today())",overdue
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: What is the maximum Budget among Projects?
+Answer with only the Power Fx formula.","Max(Projects, Budget)",max
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Make one comma separated string of VendorName from Invoices
+Answer with only the Power Fx formula.","Concat(Invoices, VendorName, "", "")",concat
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Overdue Invoices (column PaymentStatus) with Total at least 10
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"" && Total >= 10)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees where Salary is more than 1000
+Answer with only the Power Fx formula.","Filter(Employees, Salary > 1000)",filter_gt
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with Salary above 25000
+Answer with only the Power Fx formula.","Filter(Employees, Salary > 25000)",filter_gt
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: What is the DealValue where CompanyName is Summit in Leads?
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Summit"").DealValue",lookup_col
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Find the first project where ProjectName is Comet
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Comet"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Count Assets where Condition is Spare
+Answer with only the Power Fx formula.","CountRows(Filter(Assets, Condition = ""Spare""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get one product whose ProductName equals Mug
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Mug"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products where Price is more than 10
+Answer with only the Power Fx formula.","Filter(Products, Price > 10)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Mark the invoice selected in galMain as Paid (column PaymentStatus of Invoices)
+Answer with only the Power Fx formula.","Patch(Invoices, galMain.Selected, {PaymentStatus: ""Paid""})",update
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Bulk update Projects: Stage OnHold becomes Done
+Answer with only the Power Fx formula.","UpdateIf(Projects, Stage = ""OnHold"", {Stage: ""Done""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with Amount above 10
+Answer with only the Power Fx formula.","Filter(Orders, Amount > 10)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Create a new project with ProjectName Beacon and Budget 50
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Beacon"", Budget: 50})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Change PaymentStatus to Draft for all Invoices where PaymentStatus is Unpaid
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Unpaid"", {PaymentStatus: ""Draft""})",updateif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products with Price above 100
+Answer with only the Power Fx formula.","Filter(Products, Price > 100)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the Total of the invoice named Globex in VendorName
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Globex"").Total",lookup_col
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show all Tickets where Status is Active
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"")",filter_eq
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Label ThisItem as High when PriorityScore exceeds 10, else Low
+Answer with only the Power Fx formula.","If(ThisItem.PriorityScore > 10, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Paid Invoices (column PaymentStatus) with Total at least 100
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Paid"" && Total >= 100)",filter_two
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets with Status either Closed or New
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Closed"" || Status = ""New"")",filter_or
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Remove every project with Stage OnHold from Projects
+Answer with only the Power Fx formula.","RemoveIf(Projects, Stage = ""OnHold"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get one product whose ProductName equals Phone
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Phone"")",lookup
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects whose StartDate has already passed
+Answer with only the Power Fx formula.","Filter(Projects, StartDate < Today())",overdue
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: If Salary of ThisItem is above 50 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Salary > 50, ""High"", ""Low"")",label
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Create a new lead with CompanyName Pioneer and DealValue 500
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Pioneer"", DealValue: 500})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show the top 3 Projects by Budget
+Answer with only the Power Fx formula.","FirstN(Sort(Projects, Budget, SortOrder.Descending), 3)",top
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the 30 Products with the highest Price
+Answer with only the Power Fx formula.","FirstN(Sort(Products, Price, SortOrder.Descending), 30)",top
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Set Status to Open for the selected item of galMain in Orders
+Answer with only the Power Fx formula.","Patch(Orders, galMain.Selected, {Status: ""Open""})",update
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: What is the Amount where CustomerName is Adatum in Orders?
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Adatum"").Amount",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the unique Category values from Products
+Answer with only the Power Fx formula.","Distinct(Products, Category)",distinct
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: How many Assets have Condition Spare?
+Answer with only the Power Fx formula.","CountRows(Filter(Assets, Condition = ""Spare""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products where Category is Books and Price is 500 or more
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Books"" && Price >= 500)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add a lead to Leads: CompanyName is Pioneer, DealValue is 500
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Pioneer"", DealValue: 500})",create
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: What is the Amount where CustomerName is Fabrikam in Orders?
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Fabrikam"").Amount",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products with LaunchDate in the last 5 days
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate >= DateAdd(Today(), -5, TimeUnit.Days) && LaunchDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show all Invoices where PaymentStatus is Unpaid
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Unpaid"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets with Cost above 50
+Answer with only the Power Fx formula.","Filter(Assets, Cost > 50)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the Assets with Condition equal to Good
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Good"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: If Cost of ThisItem is above 100 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Cost > 100, ""High"", ""Low"")",label
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Load Assets with Condition Good into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Assets, Condition = ""Good""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the Salary of the employee named Ravi in FullName
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Ravi"").Salary",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Mark the product selected in galMain as Toys (column Category of Products)
+Answer with only the Power Fx formula.","Patch(Products, galMain.Selected, {Category: ""Toys""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Make one comma separated string of ProductName from Products
+Answer with only the Power Fx formula.","Concat(Products, ProductName, "", "")",concat
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the Salary of the employee named Neha in FullName
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Neha"").Salary",lookup_col
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add up DealValue for Cold Leads (column LeadStatus)
+Answer with only the Power Fx formula.","Sum(Filter(Leads, LeadStatus = ""Cold""), DealValue)",sum
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Set Department to HR for the selected item of galMain in Employees
+Answer with only the Power Fx formula.","Patch(Employees, galMain.Selected, {Department: ""HR""})",update
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where Status is Resolved and PriorityScore is 10 or more
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Resolved"" && PriorityScore >= 10)",filter_two
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products where ProductName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Products, StartsWith(ProductName, txtSearch.Text))",starts
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where Status is Active and PriorityScore is 500 or more
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"" && PriorityScore >= 500)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects where ProjectName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Projects, StartsWith(ProjectName, txtSearch.Text))",starts
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices with PaymentStatus either Draft or Paid
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Draft"" || PaymentStatus = ""Paid"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Order Tickets by PriorityScore descending
+Answer with only the Power Fx formula.","Sort(Tickets, PriorityScore, SortOrder.Descending)",sort
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects where Stage is Done and Budget is 1000 or more
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Done"" && Budget >= 1000)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: What is the Salary where FullName is Neha in Employees?
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Neha"").Salary",lookup_col
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Change Stage to Running for all Projects where Stage is Planning
+Answer with only the Power Fx formula.","UpdateIf(Projects, Stage = ""Planning"", {Stage: ""Running""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Set LeadStatus to Hot for the selected item of galMain in Leads
+Answer with only the Power Fx formula.","Patch(Leads, galMain.Selected, {LeadStatus: ""Hot""})",update
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: How many Leads have LeadStatus Won?
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Won""))",count
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads where LeadStatus is Won or Cold
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Won"" || LeadStatus = ""Cold"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Find the first order where CustomerName is Northwind
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Northwind"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets whose CreatedDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -3, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add up Amount for Shipped Orders (column Status)
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Shipped""), Amount)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show all Products where Category is Grocery
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Grocery"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Delete all Invoices where PaymentStatus is Overdue
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Overdue"")",removeif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Create a new asset with AssetName Scanner and Cost 25000
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Scanner"", Cost: 25000})",create
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show the top 5 Tickets by PriorityScore
+Answer with only the Power Fx formula.","FirstN(Sort(Tickets, PriorityScore, SortOrder.Descending), 5)",top
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: How many Projects have Stage Done?
+Answer with only the Power Fx formula.","CountRows(Filter(Projects, Stage = ""Done""))",count
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Filter Orders where CustomerName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Orders, txtSearch.Text in CustomerName)",search
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Make one comma separated string of FullName from Employees
+Answer with only the Power Fx formula.","Concat(Employees, FullName, "", "")",concat
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices whose DueDate is within the past 7 days
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate >= DateAdd(Today(), -7, TimeUnit.Days) && DueDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Total DealValue of Leads where LeadStatus is Warm
+Answer with only the Power Fx formula.","Sum(Filter(Leads, LeadStatus = ""Warm""), DealValue)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show all Projects where Stage is Planning
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Planning"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices where VendorName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Invoices, StartsWith(VendorName, txtSearch.Text))",starts
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the Tickets with Status equal to New
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""New"")",filter_eq
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with OrderDate in the last 30 days
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate >= DateAdd(Today(), -30, TimeUnit.Days) && OrderDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with StartDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -7, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Total Price of Products where Category is Books
+Answer with only the Power Fx formula.","Sum(Filter(Products, Category = ""Books""), Price)",sum
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add a order to Orders: CustomerName is Adatum, Amount is 5000
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Adatum"", Amount: 5000})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads with LeadStatus either Hot or Warm
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"" || LeadStatus = ""Warm"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads with ContactDate in the last 3 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -3, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects where Stage is Planning or Running
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Planning"" || Stage = ""Running"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Create a new employee with FullName Ravi and Salary 5000
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Ravi"", Salary: 5000})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Days between today and the DueDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.DueDate, TimeUnit.Days)",daysleft
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Count Projects where Stage is Planning
+Answer with only the Power Fx formula.","CountRows(Filter(Projects, Stage = ""Planning""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects with Stage either Running or OnHold
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Running"" || Stage = ""OnHold"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Search Products by ProductName using txtSearch
+Answer with only the Power Fx formula.","Filter(Products, txtSearch.Text in ProductName)",search
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: If Cost of ThisItem is above 5000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Cost > 5000, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders where Status is Cancelled and Amount is 10 or more
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Cancelled"" && Amount >= 10)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show the top 10 Employees by Salary
+Answer with only the Power Fx formula.","FirstN(Sort(Employees, Salary, SortOrder.Descending), 10)",top
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Load Products with Category Books into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Products, Category = ""Books""))",collect
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: If Total of ThisItem is above 1000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Total > 1000, ""High"", ""Low"")",label
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Total Budget of Projects where Stage is Done
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""Done""), Budget)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets where PurchaseDate is before today
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate < Today())",overdue
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Bulk update Orders: Status Cancelled becomes Pending
+Answer with only the Power Fx formula.","UpdateIf(Orders, Status = ""Cancelled"", {Status: ""Pending""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show all Orders where Status is Shipped
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"")",filter_eq
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Highest Salary in Employees
+Answer with only the Power Fx formula.","Max(Employees, Salary)",max
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Search Leads by CompanyName using txtSearch
+Answer with only the Power Fx formula.","Filter(Leads, txtSearch.Text in CompanyName)",search
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Remove every ticket with Status Closed from Tickets
+Answer with only the Power Fx formula.","RemoveIf(Tickets, Status = ""Closed"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Bulk update Employees: Department Sales becomes HR
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""Sales"", {Department: ""HR""})",updateif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: What is the Price where ProductName is Phone in Products?
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Phone"").Price",lookup_col
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Load Invoices with PaymentStatus Draft into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Invoices, PaymentStatus = ""Draft""))",collect
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show the top 3 Leads by DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 3)",top
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Delete all Tickets where Status is Resolved
+Answer with only the Power Fx formula.","RemoveIf(Tickets, Status = ""Resolved"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get one employee whose FullName equals Ravi
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Ravi"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Cost is more than 500
+Answer with only the Power Fx formula.","Filter(Assets, Cost > 500)",filter_gt
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Remove the order chosen in galMain from Orders
+Answer with only the Power Fx formula.","Remove(Orders, galMain.Selected)",remove_sel
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Delete all Products where Category is Grocery
+Answer with only the Power Fx formula.","RemoveIf(Products, Category = ""Grocery"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Remove every employee with Department Sales from Employees
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""Sales"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets where Title starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Tickets, StartsWith(Title, txtSearch.Text))",starts
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: How many Orders have Status Pending?
+Answer with only the Power Fx formula.","CountRows(Filter(Orders, Status = ""Pending""))",count
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Delete all Orders where Status is Cancelled
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Cancelled"")",removeif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with Budget above 100
+Answer with only the Power Fx formula.","Filter(Projects, Budget > 100)",filter_gt
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Filter Tickets where Title contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Tickets, txtSearch.Text in Title)",search
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets whose PurchaseDate is within the past 7 days
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate >= DateAdd(Today(), -7, TimeUnit.Days) && PurchaseDate <= Today())",lastdays
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees where Department is Sales or HR
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"" || Department = ""HR"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Highest Price in Products
+Answer with only the Power Fx formula.","Max(Products, Price)",max
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Set LeadStatus to Won for the selected item of galMain in Leads
+Answer with only the Power Fx formula.","Patch(Leads, galMain.Selected, {LeadStatus: ""Won""})",update
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Label ThisItem as High when Amount exceeds 50, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 50, ""High"", ""Low"")",label
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Filter Projects where ProjectName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Projects, txtSearch.Text in ProjectName)",search
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Save all IT Employees (column Department) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Employees, Department = ""IT""))",collect
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Set PaymentStatus to Draft for the selected item of galMain in Invoices
+Answer with only the Power Fx formula.","Patch(Invoices, galMain.Selected, {PaymentStatus: ""Draft""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Total Price of Products where Category is Grocery
+Answer with only the Power Fx formula.","Sum(Filter(Products, Category = ""Grocery""), Price)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Products with Category equal to Books
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Books"")",filter_eq
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads with ContactDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -7, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Order Leads by DealValue descending
+Answer with only the Power Fx formula.","Sort(Leads, DealValue, SortOrder.Descending)",sort
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the 7 Employees with the highest Salary
+Answer with only the Power Fx formula.","FirstN(Sort(Employees, Salary, SortOrder.Descending), 7)",top
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Count Projects where Stage is Done
+Answer with only the Power Fx formula.","CountRows(Filter(Projects, Stage = ""Done""))",count
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the 7 Leads with the highest DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 7)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the unique Condition values from Assets
+Answer with only the Power Fx formula.","Distinct(Assets, Condition)",distinct
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the Budget of the project named Beacon in ProjectName
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Beacon"").Budget",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get one product whose ProductName equals Chair
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Chair"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show the top 30 Tickets by PriorityScore
+Answer with only the Power Fx formula.","FirstN(Sort(Tickets, PriorityScore, SortOrder.Descending), 30)",top
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: What is the mean Salary in Employees?
+Answer with only the Power Fx formula.","Average(Employees, Salary)",avg
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the 3 Invoices with the highest Total
+Answer with only the Power Fx formula.","FirstN(Sort(Invoices, Total, SortOrder.Descending), 3)",top
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Delete the selected item of galMain from Orders
+Answer with only the Power Fx formula.","Remove(Orders, galMain.Selected)",remove_sel
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Order Employees by Salary descending
+Answer with only the Power Fx formula.","Sort(Employees, Salary, SortOrder.Descending)",sort
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show the top 10 Orders by Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 10)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Label ThisItem as High when Cost exceeds 10, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Cost > 10, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the unique Status values from Tickets
+Answer with only the Power Fx formula.","Distinct(Tickets, Status)",distinct
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets whose CreatedDate is within the past 5 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -5, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where DealValue is more than 100
+Answer with only the Power Fx formula.","Filter(Leads, DealValue > 100)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Average Budget of all Projects
+Answer with only the Power Fx formula.","Average(Projects, Budget)",avg
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Load Projects with Stage OnHold into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Projects, Stage = ""OnHold""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the Assets with Condition equal to Repair
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Repair"")",filter_eq
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get one lead whose CompanyName equals Summit
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Summit"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Add a ticket to Tickets: Title is Network, PriorityScore is 100
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Network"", PriorityScore: 100})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Total DealValue of Leads where LeadStatus is Cold
+Answer with only the Power Fx formula.","Sum(Filter(Leads, LeadStatus = ""Cold""), DealValue)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products whose LaunchDate is within the past 7 days
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate >= DateAdd(Today(), -7, TimeUnit.Days) && LaunchDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Total Amount of Orders where Status is Pending
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Pending""), Amount)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects whose StartDate is within the past 10 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -10, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with Amount above 50
+Answer with only the Power Fx formula.","Filter(Orders, Amount > 50)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Find the first invoice where VendorName is Acme
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Acme"")",lookup
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Create a new lead with CompanyName Orbit and DealValue 1000
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Orbit"", DealValue: 1000})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads where CompanyName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Leads, StartsWith(CompanyName, txtSearch.Text))",starts
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the Total of the invoice named Acme in VendorName
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Acme"").Total",lookup_col
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Bulk update Invoices: PaymentStatus Draft becomes Unpaid
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Draft"", {PaymentStatus: ""Unpaid""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Delete all Leads where LeadStatus is Cold
+Answer with only the Power Fx formula.","RemoveIf(Leads, LeadStatus = ""Cold"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Filter Employees where FullName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Employees, txtSearch.Text in FullName)",search
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects where Budget is more than 1000
+Answer with only the Power Fx formula.","Filter(Projects, Budget > 1000)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Add up Cost for Retired Assets (column Condition)
+Answer with only the Power Fx formula.","Sum(Filter(Assets, Condition = ""Retired""), Cost)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Remove every project with Stage Done from Projects
+Answer with only the Power Fx formula.","RemoveIf(Projects, Stage = ""Done"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: What is the maximum Total among Invoices?
+Answer with only the Power Fx formula.","Max(Invoices, Total)",max
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Add a product to Products: ProductName is Chair, Price is 500
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Chair"", Price: 500})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Find the first lead where CompanyName is Pioneer
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Pioneer"")",lookup
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Load Leads with LeadStatus Warm into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Leads, LeadStatus = ""Warm""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Label ThisItem as High when Cost exceeds 5000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Cost > 5000, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices where DueDate is before today
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate < Today())",overdue
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Find the first invoice where VendorName is Umbrella
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Umbrella"")",lookup
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the unique Department values from Employees
+Answer with only the Power Fx formula.","Distinct(Employees, Department)",distinct
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products with Price above 500
+Answer with only the Power Fx formula.","Filter(Products, Price > 500)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Delete all Projects where Stage is Planning
+Answer with only the Power Fx formula.","RemoveIf(Projects, Stage = ""Planning"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Sales Employees (column Department) with Salary at least 100
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"" && Salary >= 100)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads whose ContactDate has already passed
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate < Today())",overdue
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Save all Unpaid Invoices (column PaymentStatus) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Invoices, PaymentStatus = ""Unpaid""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: What is the maximum Amount among Orders?
+Answer with only the Power Fx formula.","Max(Orders, Amount)",max
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: What is the DealValue where CompanyName is Zenith in Leads?
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Zenith"").DealValue",lookup_col
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with JoinDate in the last 30 days
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate >= DateAdd(Today(), -30, TimeUnit.Days) && JoinDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Join all VendorName values of Invoices with commas
+Answer with only the Power Fx formula.","Concat(Invoices, VendorName, "", "")",concat
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the Cost of the asset named Scanner in AssetName
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Scanner"").Cost",lookup_col
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Mark the invoice selected in galMain as Unpaid (column PaymentStatus of Invoices)
+Answer with only the Power Fx formula.","Patch(Invoices, galMain.Selected, {PaymentStatus: ""Unpaid""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: What is the maximum Price among Products?
+Answer with only the Power Fx formula.","Max(Products, Price)",max
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Delete the selected item of galMain from Products
+Answer with only the Power Fx formula.","Remove(Products, galMain.Selected)",remove_sel
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Add a invoice to Invoices: VendorName is Initech, Total is 1000
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Initech"", Total: 1000})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: If Cost of ThisItem is above 1000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Cost > 1000, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the Amount of the order named Fabrikam in CustomerName
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Fabrikam"").Amount",lookup_col
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: What is the PriorityScore where Title is Network in Tickets?
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Network"").PriorityScore",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Count Orders where Status is Open
+Answer with only the Power Fx formula.","CountRows(Filter(Orders, Status = ""Open""))",count
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Search Invoices by VendorName using txtSearch
+Answer with only the Power Fx formula.","Filter(Invoices, txtSearch.Text in VendorName)",search
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Count Employees where Department is Finance
+Answer with only the Power Fx formula.","CountRows(Filter(Employees, Department = ""Finance""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Save all Running Projects (column Stage) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Projects, Stage = ""Running""))",collect
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show all Leads where LeadStatus is Won
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Won"")",filter_eq
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Average Price of all Products
+Answer with only the Power Fx formula.","Average(Products, Price)",avg
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Change Condition to Spare for all Assets where Condition is Good
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Good"", {Condition: ""Spare""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads with DealValue above 1000
+Answer with only the Power Fx formula.","Filter(Leads, DealValue > 1000)",filter_gt
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Label ThisItem as High when Salary exceeds 100, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Salary > 100, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets where CreatedDate is before today
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate < Today())",overdue
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Set Category to Grocery for the selected item of galMain in Products
+Answer with only the Power Fx formula.","Patch(Products, galMain.Selected, {Category: ""Grocery""})",update
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects where Stage is Running and Budget is 50 or more
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Running"" && Budget >= 50)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: How many Assets have Condition Good?
+Answer with only the Power Fx formula.","CountRows(Filter(Assets, Condition = ""Good""))",count
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Bulk update Invoices: PaymentStatus Draft becomes Paid
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Draft"", {PaymentStatus: ""Paid""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the Amount of the order named Contoso in CustomerName
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Contoso"").Amount",lookup_col
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets where Condition is Repair or Spare
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Repair"" || Condition = ""Spare"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Count Tickets where Status is New
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""New""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products with Category either Electronics or Toys
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Electronics"" || Category = ""Toys"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees where Department is Finance or IT
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Finance"" || Department = ""IT"")",filter_or
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: How many Projects have Stage Running?
+Answer with only the Power Fx formula.","CountRows(Filter(Projects, Stage = ""Running""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Bulk update Projects: Stage OnHold becomes Planning
+Answer with only the Power Fx formula.","UpdateIf(Projects, Stage = ""OnHold"", {Stage: ""Planning""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Set Status to Pending for the selected item of galMain in Orders
+Answer with only the Power Fx formula.","Patch(Orders, galMain.Selected, {Status: ""Pending""})",update
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the unique LeadStatus values from Leads
+Answer with only the Power Fx formula.","Distinct(Leads, LeadStatus)",distinct
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees where FullName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Employees, StartsWith(FullName, txtSearch.Text))",starts
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: If Price of ThisItem is above 5000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Price > 5000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Average Salary of all Employees
+Answer with only the Power Fx formula.","Average(Employees, Salary)",avg
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Grocery Products (column Category) with Price at least 5000
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Grocery"" && Price >= 5000)",filter_two
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: If Price of ThisItem is above 100 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Price > 100, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with JoinDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate >= DateAdd(Today(), -7, TimeUnit.Days) && JoinDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: If DealValue of ThisItem is above 500 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.DealValue > 500, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the Tickets with Status equal to Active
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Condition is Spare and Cost is 25000 or more
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Spare"" && Cost >= 25000)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Find the first order where CustomerName is Fabrikam
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Fabrikam"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets whose PurchaseDate has already passed
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate < Today())",overdue
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show the top 7 Leads by DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 7)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the DealValue of the lead named Orbit in CompanyName
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Orbit"").DealValue",lookup_col
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Create a new asset with AssetName Monitor and Cost 10
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Monitor"", Cost: 10})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Create a new product with ProductName Chair and Price 25000
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Chair"", Price: 25000})",create
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders where Status is Pending and Amount is 10 or more
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Pending"" && Amount >= 10)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Total Salary of Employees where Department is Finance
+Answer with only the Power Fx formula.","Sum(Filter(Employees, Department = ""Finance""), Salary)",sum
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the unique PaymentStatus values from Invoices
+Answer with only the Power Fx formula.","Distinct(Invoices, PaymentStatus)",distinct
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Bulk update Products: Category Books becomes Electronics
+Answer with only the Power Fx formula.","UpdateIf(Products, Category = ""Books"", {Category: ""Electronics""})",updateif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Total Price of Products where Category is Electronics
+Answer with only the Power Fx formula.","Sum(Filter(Products, Category = ""Electronics""), Price)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Save all Done Projects (column Stage) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Projects, Stage = ""Done""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Employees whose FullName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Employees, StartsWith(FullName, txtSearch.Text))",starts
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Bulk update Leads: LeadStatus Cold becomes Hot
+Answer with only the Power Fx formula.","UpdateIf(Leads, LeadStatus = ""Cold"", {LeadStatus: ""Hot""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: List distinct Status in Orders
+Answer with only the Power Fx formula.","Distinct(Orders, Status)",distinct
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Retired Assets (column Condition) with Cost at least 500
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Retired"" && Cost >= 500)",filter_two
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Change PaymentStatus to Draft for all Invoices where PaymentStatus is Overdue
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Overdue"", {PaymentStatus: ""Draft""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: What is the maximum DealValue among Leads?
+Answer with only the Power Fx formula.","Max(Leads, DealValue)",max
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: If PriorityScore of ThisItem is above 10 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.PriorityScore > 10, ""High"", ""Low"")",label
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show the top 5 Assets by Cost
+Answer with only the Power Fx formula.","FirstN(Sort(Assets, Cost, SortOrder.Descending), 5)",top
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders with Status either Shipped or Cancelled
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"" || Status = ""Cancelled"")",filter_or
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets with PurchaseDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate >= DateAdd(Today(), -7, TimeUnit.Days) && PurchaseDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Total Budget of Projects where Stage is OnHold
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""OnHold""), Budget)",sum
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices where PaymentStatus is Paid or Unpaid
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Paid"" || PaymentStatus = ""Unpaid"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with PriorityScore above 5000
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 5000)",filter_gt
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Bulk update Products: Category Books becomes Grocery
+Answer with only the Power Fx formula.","UpdateIf(Products, Category = ""Books"", {Category: ""Grocery""})",updateif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Add up PriorityScore for Active Tickets (column Status)
+Answer with only the Power Fx formula.","Sum(Filter(Tickets, Status = ""Active""), PriorityScore)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Total Cost of Assets where Condition is Retired
+Answer with only the Power Fx formula.","Sum(Filter(Assets, Condition = ""Retired""), Cost)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Add up Cost for Spare Assets (column Condition)
+Answer with only the Power Fx formula.","Sum(Filter(Assets, Condition = ""Spare""), Cost)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Add up Price for Books Products (column Category)
+Answer with only the Power Fx formula.","Sum(Filter(Products, Category = ""Books""), Price)",sum
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Cancelled Orders (column Status) with Amount at least 100
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Cancelled"" && Amount >= 100)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show the top 10 Projects by Budget
+Answer with only the Power Fx formula.","FirstN(Sort(Projects, Budget, SortOrder.Descending), 10)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Change Status to Resolved for all Tickets where Status is Closed
+Answer with only the Power Fx formula.","UpdateIf(Tickets, Status = ""Closed"", {Status: ""Resolved""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Label ThisItem as High when Salary exceeds 25000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Salary > 25000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Set Department to Finance for the selected item of galMain in Employees
+Answer with only the Power Fx formula.","Patch(Employees, galMain.Selected, {Department: ""Finance""})",update
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices whose DueDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate >= DateAdd(Today(), -3, TimeUnit.Days) && DueDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets with Status either Active or Resolved
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"" || Status = ""Resolved"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Find the first employee where FullName is Imran
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Imran"")",lookup
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Mark the lead selected in galMain as Cold (column LeadStatus of Leads)
+Answer with only the Power Fx formula.","Patch(Leads, galMain.Selected, {LeadStatus: ""Cold""})",update
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Label ThisItem as High when DealValue exceeds 100, else Low
+Answer with only the Power Fx formula.","If(ThisItem.DealValue > 100, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: How many days from today until galMain.Selected CreatedDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.CreatedDate, TimeUnit.Days)",daysleft
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: How many Employees have Department HR?
+Answer with only the Power Fx formula.","CountRows(Filter(Employees, Department = ""HR""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Delete all Products where Category is Electronics
+Answer with only the Power Fx formula.","RemoveIf(Products, Category = ""Electronics"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products where Category is Grocery and Price is 5000 or more
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Grocery"" && Price >= 5000)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets with Condition either Spare or Good
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Spare"" || Condition = ""Good"")",filter_or
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add a project to Projects: ProjectName is Atlas, Budget is 25000
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Atlas"", Budget: 25000})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Running Projects (column Stage) with Budget at least 5000
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Running"" && Budget >= 5000)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Load Assets with Condition Retired into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Assets, Condition = ""Retired""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Remove every order with Status Open from Orders
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Open"")",removeif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show the top 10 Leads by DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 10)",top
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Create a new employee with FullName Neha and Salary 1000
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Neha"", Salary: 1000})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the 10 Products with the highest Price
+Answer with only the Power Fx formula.","FirstN(Sort(Products, Price, SortOrder.Descending), 10)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Order Assets by Cost descending
+Answer with only the Power Fx formula.","Sort(Assets, Cost, SortOrder.Descending)",sort
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders where OrderDate is before today
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate < Today())",overdue
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: If DealValue of ThisItem is above 5000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.DealValue > 5000, ""High"", ""Low"")",label
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Add a asset to Assets: AssetName is Laptop, Cost is 5000
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Laptop"", Cost: 5000})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Label ThisItem as High when DealValue exceeds 25000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.DealValue > 25000, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: How many Tickets have Status Active?
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""Active""))",count
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Bulk update Leads: LeadStatus Won becomes Cold
+Answer with only the Power Fx formula.","UpdateIf(Leads, LeadStatus = ""Won"", {LeadStatus: ""Cold""})",updateif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Load Tickets with Status Active into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Tickets, Status = ""Active""))",collect
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Price of the product named Lamp in ProductName
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Lamp"").Price",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Create a new order with CustomerName Northwind and Amount 1000
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Northwind"", Amount: 1000})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: How many days from today until galMain.Selected StartDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.StartDate, TimeUnit.Days)",daysleft
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Assets whose AssetName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Assets, StartsWith(AssetName, txtSearch.Text))",starts
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Save all HR Employees (column Department) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Employees, Department = ""HR""))",collect
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Remove the ticket chosen in galMain from Tickets
+Answer with only the Power Fx formula.","Remove(Tickets, galMain.Selected)",remove_sel
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Count Tickets where Status is Closed
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""Closed""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Save all Closed Tickets (column Status) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Tickets, Status = ""Closed""))",collect
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: What is the Total where VendorName is Globex in Invoices?
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Globex"").Total",lookup_col
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the 30 Employees with the highest Salary
+Answer with only the Power Fx formula.","FirstN(Sort(Employees, Salary, SortOrder.Descending), 30)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Make one comma separated string of AssetName from Assets
+Answer with only the Power Fx formula.","Concat(Assets, AssetName, "", "")",concat
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Search Projects by ProjectName using txtSearch
+Answer with only the Power Fx formula.","Filter(Projects, txtSearch.Text in ProjectName)",search
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add up DealValue for Won Leads (column LeadStatus)
+Answer with only the Power Fx formula.","Sum(Filter(Leads, LeadStatus = ""Won""), DealValue)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with Budget above 1000
+Answer with only the Power Fx formula.","Filter(Projects, Budget > 1000)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Make one comma separated string of ProjectName from Projects
+Answer with only the Power Fx formula.","Concat(Projects, ProjectName, "", "")",concat
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Sort Orders by Amount from high to low
+Answer with only the Power Fx formula.","Sort(Orders, Amount, SortOrder.Descending)",sort
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Condition is Repair and Cost is 100 or more
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Repair"" && Cost >= 100)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add up Budget for Done Projects (column Stage)
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""Done""), Budget)",sum
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Load Leads with LeadStatus Cold into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Leads, LeadStatus = ""Cold""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Save all Sales Employees (column Department) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Employees, Department = ""Sales""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show all Employees where Department is IT
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""IT"")",filter_eq
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: How many Leads have LeadStatus Cold?
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Cold""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Products with Category equal to Toys
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Toys"")",filter_eq
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Add a ticket to Tickets: Title is Email, PriorityScore is 5000
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Email"", PriorityScore: 5000})",create
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Change Status to Open for all Orders where Status is Cancelled
+Answer with only the Power Fx formula.","UpdateIf(Orders, Status = ""Cancelled"", {Status: ""Open""})",updateif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show the top 7 Projects by Budget
+Answer with only the Power Fx formula.","FirstN(Sort(Projects, Budget, SortOrder.Descending), 7)",top
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with OrderDate in the last 5 days
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate >= DateAdd(Today(), -5, TimeUnit.Days) && OrderDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: List distinct LeadStatus in Leads
+Answer with only the Power Fx formula.","Distinct(Leads, LeadStatus)",distinct
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Make one comma separated string of CustomerName from Orders
+Answer with only the Power Fx formula.","Concat(Orders, CustomerName, "", "")",concat
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the 7 Assets with the highest Cost
+Answer with only the Power Fx formula.","FirstN(Sort(Assets, Cost, SortOrder.Descending), 7)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where PriorityScore is more than 1000
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 1000)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets where AssetName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Assets, StartsWith(AssetName, txtSearch.Text))",starts
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: If Amount of ThisItem is above 1000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 1000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the 3 Employees with the highest Salary
+Answer with only the Power Fx formula.","FirstN(Sort(Employees, Salary, SortOrder.Descending), 3)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: If DealValue of ThisItem is above 25000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.DealValue > 25000, ""High"", ""Low"")",label
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get one asset whose AssetName equals Router
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Router"")",lookup
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Save all Overdue Invoices (column PaymentStatus) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Invoices, PaymentStatus = ""Overdue""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Orders whose CustomerName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Orders, StartsWith(CustomerName, txtSearch.Text))",starts
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Total Cost of Assets where Condition is Spare
+Answer with only the Power Fx formula.","Sum(Filter(Assets, Condition = ""Spare""), Cost)",sum
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets where Status is New or Active
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""New"" || Status = ""Active"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with CreatedDate in the last 7 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -7, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where PriorityScore is more than 100
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 100)",filter_gt
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Create a new invoice with VendorName Initech and Total 10
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Initech"", Total: 10})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Label ThisItem as High when Total exceeds 10, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Total > 10, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: If Amount of ThisItem is above 100 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 100, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Shipped Orders (column Status) with Amount at least 50
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"" && Amount >= 50)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Set Status to Shipped for the selected item of galMain in Orders
+Answer with only the Power Fx formula.","Patch(Orders, galMain.Selected, {Status: ""Shipped""})",update
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Set Stage to Running for the selected item of galMain in Projects
+Answer with only the Power Fx formula.","Patch(Projects, galMain.Selected, {Stage: ""Running""})",update
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Remove every asset with Condition Spare from Assets
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Spare"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Delete all Invoices where PaymentStatus is Draft
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Draft"")",removeif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Days between today and the StartDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.StartDate, TimeUnit.Days)",daysleft
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads where LeadStatus is Warm or Hot
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Warm"" || LeadStatus = ""Hot"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show the top 7 Employees by Salary
+Answer with only the Power Fx formula.","FirstN(Sort(Employees, Salary, SortOrder.Descending), 7)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads where ContactDate is before today
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate < Today())",overdue
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Bulk update Assets: Condition Spare becomes Repair
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Spare"", {Condition: ""Repair""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the Employees with Department equal to HR
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""HR"")",filter_eq
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get one lead whose CompanyName equals Zenith
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Zenith"")",lookup
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Create a new order with CustomerName Fabrikam and Amount 100
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Fabrikam"", Amount: 100})",create
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the 3 Orders with the highest Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 3)",top
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Change PaymentStatus to Paid for all Invoices where PaymentStatus is Unpaid
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Unpaid"", {PaymentStatus: ""Paid""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Add a employee to Employees: FullName is Asha, Salary is 10
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Asha"", Salary: 10})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get one asset whose AssetName equals Laptop
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Laptop"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Delete all Assets where Condition is Repair
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Repair"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the Invoices with PaymentStatus equal to Draft
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Draft"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Find the first asset where AssetName is Scanner
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Scanner"")",lookup
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: How many Employees have Department Finance?
+Answer with only the Power Fx formula.","CountRows(Filter(Employees, Department = ""Finance""))",count
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees with Department either Finance or Sales
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Finance"" || Department = ""Sales"")",filter_or
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Order Invoices by Total descending
+Answer with only the Power Fx formula.","Sort(Invoices, Total, SortOrder.Descending)",sort
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Search Assets by AssetName using txtSearch
+Answer with only the Power Fx formula.","Filter(Assets, txtSearch.Text in AssetName)",search
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Join all FullName values of Employees with commas
+Answer with only the Power Fx formula.","Concat(Employees, FullName, "", "")",concat
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Sort Projects by Budget from high to low
+Answer with only the Power Fx formula.","Sort(Projects, Budget, SortOrder.Descending)",sort
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Count Leads where LeadStatus is Warm
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Warm""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Create a new product with ProductName Phone and Price 100
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Phone"", Price: 100})",create
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Delete the selected item of galMain from Employees
+Answer with only the Power Fx formula.","Remove(Employees, galMain.Selected)",remove_sel
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: When txtName is blank warn the user, otherwise navigate to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: How many Tickets have Status New?
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""New""))",count
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Leads whose CompanyName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Leads, StartsWith(CompanyName, txtSearch.Text))",starts
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Save all Grocery Products (column Category) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Products, Category = ""Grocery""))",collect
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show the top 10 Invoices by Total
+Answer with only the Power Fx formula.","FirstN(Sort(Invoices, Total, SortOrder.Descending), 10)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with PriorityScore above 500
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 500)",filter_gt
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products where Price is more than 5000
+Answer with only the Power Fx formula.","Filter(Products, Price > 5000)",filter_gt
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Find the first lead where CompanyName is Orbit
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Orbit"")",lookup
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Filter Invoices where VendorName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Invoices, txtSearch.Text in VendorName)",search
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Set PaymentStatus to Overdue for the selected item of galMain in Invoices
+Answer with only the Power Fx formula.","Patch(Invoices, galMain.Selected, {PaymentStatus: ""Overdue""})",update
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: What is the PriorityScore where Title is Login in Tickets?
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Login"").PriorityScore",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Save all Shipped Orders (column Status) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Orders, Status = ""Shipped""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets whose PurchaseDate is within the past 10 days
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate >= DateAdd(Today(), -10, TimeUnit.Days) && PurchaseDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show New Tickets (column Status) with PriorityScore at least 10
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""New"" && PriorityScore >= 10)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: If Budget of ThisItem is above 5000 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Budget > 5000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Bulk update Employees: Department IT becomes Sales
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""IT"", {Department: ""Sales""})",updateif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Mark the product selected in galMain as Books (column Category of Products)
+Answer with only the Power Fx formula.","Patch(Products, galMain.Selected, {Category: ""Books""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Add a product to Products: ProductName is Lamp, Price is 5000
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Lamp"", Price: 5000})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Change LeadStatus to Hot for all Leads where LeadStatus is Won
+Answer with only the Power Fx formula.","UpdateIf(Leads, LeadStatus = ""Won"", {LeadStatus: ""Hot""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Add a employee to Employees: FullName is Neha, Salary is 100
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Neha"", Salary: 100})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show all Leads where LeadStatus is Hot
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"")",filter_eq
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets with Cost above 10
+Answer with only the Power Fx formula.","Filter(Assets, Cost > 10)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Add a asset to Assets: AssetName is Monitor, Cost is 50
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Monitor"", Cost: 50})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Price of the product named Mug in ProductName
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Mug"").Price",lookup_col
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Create a new ticket with Title Printer and PriorityScore 1000
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Printer"", PriorityScore: 1000})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Count Invoices where PaymentStatus is Overdue
+Answer with only the Power Fx formula.","CountRows(Filter(Invoices, PaymentStatus = ""Overdue""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with CreatedDate in the last 10 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -10, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: What is the mean Amount in Orders?
+Answer with only the Power Fx formula.","Average(Orders, Amount)",avg
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the Budget of the project named Atlas in ProjectName
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Atlas"").Budget",lookup_col
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show the top 7 Tickets by PriorityScore
+Answer with only the Power Fx formula.","FirstN(Sort(Tickets, PriorityScore, SortOrder.Descending), 7)",top
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees where JoinDate is before today
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate < Today())",overdue
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders whose OrderDate has already passed
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate < Today())",overdue
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the Leads with LeadStatus equal to Won
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Won"")",filter_eq
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Load Orders with Status Open into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Orders, Status = ""Open""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Bulk update Employees: Department Finance becomes Sales
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""Finance"", {Department: ""Sales""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Highest DealValue in Leads
+Answer with only the Power Fx formula.","Max(Leads, DealValue)",max
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Won Leads (column LeadStatus) with DealValue at least 5000
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Won"" && DealValue >= 5000)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Change Stage to Planning for all Projects where Stage is Running
+Answer with only the Power Fx formula.","UpdateIf(Projects, Stage = ""Running"", {Stage: ""Planning""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Mark the lead selected in galMain as Warm (column LeadStatus of Leads)
+Answer with only the Power Fx formula.","Patch(Leads, galMain.Selected, {LeadStatus: ""Warm""})",update
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get one employee whose FullName equals Imran
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Imran"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Join all Title values of Tickets with commas
+Answer with only the Power Fx formula.","Concat(Tickets, Title, "", "")",concat
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Add up Salary for Finance Employees (column Department)
+Answer with only the Power Fx formula.","Sum(Filter(Employees, Department = ""Finance""), Salary)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: What is the maximum Cost among Assets?
+Answer with only the Power Fx formula.","Max(Assets, Cost)",max
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads where LeadStatus is Warm or Cold
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Warm"" || LeadStatus = ""Cold"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the Leads with LeadStatus equal to Hot
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"")",filter_eq
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Delete the selected item of galMain from Leads
+Answer with only the Power Fx formula.","Remove(Leads, galMain.Selected)",remove_sel
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Delete all Leads where LeadStatus is Won
+Answer with only the Power Fx formula.","RemoveIf(Leads, LeadStatus = ""Won"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Load Products with Category Electronics into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Products, Category = ""Electronics""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show the top 3 Orders by Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 3)",top
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with Budget above 500
+Answer with only the Power Fx formula.","Filter(Projects, Budget > 500)",filter_gt
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Mark the order selected in galMain as Shipped (column Status of Orders)
+Answer with only the Power Fx formula.","Patch(Orders, galMain.Selected, {Status: ""Shipped""})",update
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices where Total is more than 10
+Answer with only the Power Fx formula.","Filter(Invoices, Total > 10)",filter_gt
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders where Amount is more than 50
+Answer with only the Power Fx formula.","Filter(Orders, Amount > 50)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Highest Total in Invoices
+Answer with only the Power Fx formula.","Max(Invoices, Total)",max
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add up Budget for Planning Projects (column Stage)
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""Planning""), Budget)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Products whose ProductName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Products, StartsWith(ProductName, txtSearch.Text))",starts
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: What is the mean DealValue in Leads?
+Answer with only the Power Fx formula.","Average(Leads, DealValue)",avg
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Join all CustomerName values of Orders with commas
+Answer with only the Power Fx formula.","Concat(Orders, CustomerName, "", "")",concat
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: What is the maximum PriorityScore among Tickets?
+Answer with only the Power Fx formula.","Max(Tickets, PriorityScore)",max
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Add a invoice to Invoices: VendorName is Initech, Total is 100
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Initech"", Total: 100})",create
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Find the first ticket where Title is Login
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Login"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: If Price of ThisItem is above 500 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Price > 500, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets where Status is Closed or New
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Closed"" || Status = ""New"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: List distinct Department in Employees
+Answer with only the Power Fx formula.","Distinct(Employees, Department)",distinct
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the Projects with Stage equal to OnHold
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""OnHold"")",filter_eq
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Highest PriorityScore in Tickets
+Answer with only the Power Fx formula.","Max(Tickets, PriorityScore)",max
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show all Employees where Department is HR
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""HR"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the Invoices with PaymentStatus equal to Unpaid
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Unpaid"")",filter_eq
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the 7 Projects with the highest Budget
+Answer with only the Power Fx formula.","FirstN(Sort(Projects, Budget, SortOrder.Descending), 7)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Average PriorityScore of all Tickets
+Answer with only the Power Fx formula.","Average(Tickets, PriorityScore)",avg
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders where Status is Shipped or Open
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"" || Status = ""Open"")",filter_or
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Sales Employees (column Department) with Salary at least 25000
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"" && Salary >= 25000)",filter_two
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Find the first product where ProductName is Phone
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Phone"")",lookup
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices with PaymentStatus either Overdue or Draft
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"" || PaymentStatus = ""Draft"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Make one comma separated string of CompanyName from Leads
+Answer with only the Power Fx formula.","Concat(Leads, CompanyName, "", "")",concat
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads whose ContactDate is within the past 5 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -5, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Running Projects (column Stage) with Budget at least 50
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Running"" && Budget >= 50)",filter_two
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Remove every invoice with PaymentStatus Unpaid from Invoices
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Unpaid"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Mark the ticket selected in galMain as Active (column Status of Tickets)
+Answer with only the Power Fx formula.","Patch(Tickets, galMain.Selected, {Status: ""Active""})",update
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Add up PriorityScore for Closed Tickets (column Status)
+Answer with only the Power Fx formula.","Sum(Filter(Tickets, Status = ""Closed""), PriorityScore)",sum
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get the 10 Invoices with the highest Total
+Answer with only the Power Fx formula.","FirstN(Sort(Invoices, Total, SortOrder.Descending), 10)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Save all Warm Leads (column LeadStatus) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Leads, LeadStatus = ""Warm""))",collect
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show all Tickets where Status is Resolved
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Resolved"")",filter_eq
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: What is the maximum Salary among Employees?
+Answer with only the Power Fx formula.","Max(Employees, Salary)",max
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: What is the mean Budget in Projects?
+Answer with only the Power Fx formula.","Average(Projects, Budget)",avg
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices with Total above 25000
+Answer with only the Power Fx formula.","Filter(Invoices, Total > 25000)",filter_gt
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Join all CompanyName values of Leads with commas
+Answer with only the Power Fx formula.","Concat(Leads, CompanyName, "", "")",concat
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Remove every invoice with PaymentStatus Paid from Invoices
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Paid"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Remove every employee with Department IT from Employees
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""IT"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Tickets whose Title begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Tickets, StartsWith(Title, txtSearch.Text))",starts
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add a order to Orders: CustomerName is Fabrikam, Amount is 50
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Fabrikam"", Amount: 50})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Label ThisItem as High when Price exceeds 1000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Price > 1000, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add a order to Orders: CustomerName is Contoso, Amount is 50
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Contoso"", Amount: 50})",create
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Load Tickets with Status New into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Tickets, Status = ""New""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Filter Assets where AssetName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Assets, txtSearch.Text in AssetName)",search
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Sort Assets by Cost from high to low
+Answer with only the Power Fx formula.","Sort(Assets, Cost, SortOrder.Descending)",sort
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Change Department to Finance for all Employees where Department is Sales
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""Sales"", {Department: ""Finance""})",updateif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the 5 Assets with the highest Cost
+Answer with only the Power Fx formula.","FirstN(Sort(Assets, Cost, SortOrder.Descending), 5)",top
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders where Status is Shipped and Amount is 1000 or more
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"" && Amount >= 1000)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with JoinDate in the last 10 days
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate >= DateAdd(Today(), -10, TimeUnit.Days) && JoinDate <= Today())",lastdays
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Delete all Employees where Department is Sales
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""Sales"")",removeif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: How many Assets have Condition Repair?
+Answer with only the Power Fx formula.","CountRows(Filter(Assets, Condition = ""Repair""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects where Stage is OnHold and Budget is 5000 or more
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""OnHold"" && Budget >= 5000)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Bulk update Orders: Status Pending becomes Cancelled
+Answer with only the Power Fx formula.","UpdateIf(Orders, Status = ""Pending"", {Status: ""Cancelled""})",updateif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Average Total of all Invoices
+Answer with only the Power Fx formula.","Average(Invoices, Total)",avg
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get one order whose CustomerName equals Adatum
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Adatum"")",lookup
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Total Salary of Employees where Department is Sales
+Answer with only the Power Fx formula.","Sum(Filter(Employees, Department = ""Sales""), Salary)",sum
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Sales Employees (column Department) with Salary at least 5000
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"" && Salary >= 5000)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Create a new order with CustomerName Northwind and Amount 25000
+Answer with only the Power Fx formula.","Patch(Orders, Defaults(Orders), {CustomerName: ""Northwind"", Amount: 25000})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Remove every asset with Condition Repair from Assets
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Repair"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Add up Price for Grocery Products (column Category)
+Answer with only the Power Fx formula.","Sum(Filter(Products, Category = ""Grocery""), Price)",sum
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets whose CreatedDate is within the past 7 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -7, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Find the first lead where CompanyName is Zenith
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Zenith"")",lookup
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Remove the project chosen in galMain from Projects
+Answer with only the Power Fx formula.","Remove(Projects, galMain.Selected)",remove_sel
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets whose CreatedDate has already passed
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate < Today())",overdue
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Set Condition to Good for the selected item of galMain in Assets
+Answer with only the Power Fx formula.","Patch(Assets, galMain.Selected, {Condition: ""Good""})",update
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Load Invoices with PaymentStatus Paid into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Invoices, PaymentStatus = ""Paid""))",collect
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Mark the ticket selected in galMain as New (column Status of Tickets)
+Answer with only the Power Fx formula.","Patch(Tickets, galMain.Selected, {Status: ""New""})",update
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the Salary of the employee named Imran in FullName
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Imran"").Salary",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products where Price is more than 50
+Answer with only the Power Fx formula.","Filter(Products, Price > 50)",filter_gt
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where LeadStatus is Hot and DealValue is 100 or more
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"" && DealValue >= 100)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Create a new lead with CompanyName Orbit and DealValue 25000
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Orbit"", DealValue: 25000})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show all Projects where Stage is Running
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Running"")",filter_eq
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects whose StartDate is within the past 7 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -7, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Total Total of Invoices where PaymentStatus is Draft
+Answer with only the Power Fx formula.","Sum(Filter(Invoices, PaymentStatus = ""Draft""), Total)",sum
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the unique Stage values from Projects
+Answer with only the Power Fx formula.","Distinct(Projects, Stage)",distinct
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Delete all Products where Category is Books
+Answer with only the Power Fx formula.","RemoveIf(Products, Category = ""Books"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices with DueDate in the last 5 days
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate >= DateAdd(Today(), -5, TimeUnit.Days) && DueDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices with DueDate in the last 30 days
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate >= DateAdd(Today(), -30, TimeUnit.Days) && DueDate <= Today())",lastdays
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add a lead to Leads: CompanyName is Summit, DealValue is 1000
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Summit"", DealValue: 1000})",create
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Change Status to Active for all Tickets where Status is Resolved
+Answer with only the Power Fx formula.","UpdateIf(Tickets, Status = ""Resolved"", {Status: ""Active""})",updateif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get one project whose ProjectName equals Delta
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Delta"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets whose PurchaseDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Assets, PurchaseDate >= DateAdd(Today(), -3, TimeUnit.Days) && PurchaseDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Mark the order selected in galMain as Open (column Status of Orders)
+Answer with only the Power Fx formula.","Patch(Orders, galMain.Selected, {Status: ""Open""})",update
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Bulk update Invoices: PaymentStatus Unpaid becomes Draft
+Answer with only the Power Fx formula.","UpdateIf(Invoices, PaymentStatus = ""Unpaid"", {PaymentStatus: ""Draft""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees where Department is HR and Salary is 50 or more
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""HR"" && Salary >= 50)",filter_two
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: If PriorityScore of ThisItem is above 50 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.PriorityScore > 50, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Remove the invoice chosen in galMain from Invoices
+Answer with only the Power Fx formula.","Remove(Invoices, galMain.Selected)",remove_sel
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices where PaymentStatus is Overdue and Total is 1000 or more
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"" && Total >= 1000)",filter_two
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Add up Total for Draft Invoices (column PaymentStatus)
+Answer with only the Power Fx formula.","Sum(Filter(Invoices, PaymentStatus = ""Draft""), Total)",sum
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Count Employees where Department is IT
+Answer with only the Power Fx formula.","CountRows(Filter(Employees, Department = ""IT""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Load Projects with Stage Running into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Projects, Stage = ""Running""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Add a employee to Employees: FullName is Imran, Salary is 50
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Imran"", Salary: 50})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Won Leads (column LeadStatus) with DealValue at least 1000
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Won"" && DealValue >= 1000)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get one project whose ProjectName equals Atlas
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Atlas"")",lookup
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Create a new employee with FullName Imran and Salary 1000
+Answer with only the Power Fx formula.","Patch(Employees, Defaults(Employees), {FullName: ""Imran"", Salary: 1000})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices whose DueDate has already passed
+Answer with only the Power Fx formula.","Filter(Invoices, DueDate < Today())",overdue
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Electronics Products (column Category) with Price at least 5000
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Electronics"" && Price >= 5000)",filter_two
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Set Status to Closed for the selected item of galMain in Tickets
+Answer with only the Power Fx formula.","Patch(Tickets, galMain.Selected, {Status: ""Closed""})",update
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices where PaymentStatus is Unpaid and Total is 10 or more
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Unpaid"" && Total >= 10)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders where Status is Pending or Cancelled
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Pending"" || Status = ""Cancelled"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Search Orders by CustomerName using txtSearch
+Answer with only the Power Fx formula.","Filter(Orders, txtSearch.Text in CustomerName)",search
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders where Status is Pending or Shipped
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Pending"" || Status = ""Shipped"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Count Products where Category is Electronics
+Answer with only the Power Fx formula.","CountRows(Filter(Products, Category = ""Electronics""))",count
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Highest Amount in Orders
+Answer with only the Power Fx formula.","Max(Orders, Amount)",max
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the PriorityScore of the ticket named Printer in Title
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Printer"").PriorityScore",lookup_col
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Total Budget of Projects where Stage is Running
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""Running""), Budget)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Mark the asset selected in galMain as Retired (column Condition of Assets)
+Answer with only the Power Fx formula.","Patch(Assets, galMain.Selected, {Condition: ""Retired""})",update
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects where Budget is more than 25000
+Answer with only the Power Fx formula.","Filter(Projects, Budget > 25000)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Label ThisItem as High when Total exceeds 1000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Total > 1000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Delete all Employees where Department is HR
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""HR"")",removeif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add up DealValue for Warm Leads (column LeadStatus)
+Answer with only the Power Fx formula.","Sum(Filter(Leads, LeadStatus = ""Warm""), DealValue)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Mark the asset selected in galMain as Repair (column Condition of Assets)
+Answer with only the Power Fx formula.","Patch(Assets, galMain.Selected, {Condition: ""Repair""})",update
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the Cost of the asset named Router in AssetName
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Router"").Cost",lookup_col
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get the Employees with Department equal to Sales
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"")",filter_eq
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Remove every product with Category Grocery from Products
+Answer with only the Power Fx formula.","RemoveIf(Products, Category = ""Grocery"")",removeif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Change Condition to Spare for all Assets where Condition is Repair
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Repair"", {Condition: ""Spare""})",updateif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Total Cost of Assets where Condition is Good
+Answer with only the Power Fx formula.","Sum(Filter(Assets, Condition = ""Good""), Cost)",sum
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Change Status to Shipped for all Orders where Status is Open
+Answer with only the Power Fx formula.","UpdateIf(Orders, Status = ""Open"", {Status: ""Shipped""})",updateif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Find the first asset where AssetName is Monitor
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Monitor"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Bulk update Tickets: Status New becomes Resolved
+Answer with only the Power Fx formula.","UpdateIf(Tickets, Status = ""New"", {Status: ""Resolved""})",updateif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Projects whose ProjectName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Projects, StartsWith(ProjectName, txtSearch.Text))",starts
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Sort Tickets by PriorityScore from high to low
+Answer with only the Power Fx formula.","Sort(Tickets, PriorityScore, SortOrder.Descending)",sort
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees where Department is IT or Sales
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""IT"" || Department = ""Sales"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the Amount of the order named Northwind in CustomerName
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Northwind"").Amount",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Average Amount of all Orders
+Answer with only the Power Fx formula.","Average(Orders, Amount)",avg
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees with Department either IT or HR
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""IT"" || Department = ""HR"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the 10 Leads with the highest DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 10)",top
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: How many days from today until galMain.Selected DueDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.DueDate, TimeUnit.Days)",daysleft
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: How many days from today until galMain.Selected JoinDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.JoinDate, TimeUnit.Days)",daysleft
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add a project to Projects: ProjectName is Comet, Budget is 50
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Comet"", Budget: 50})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where LeadStatus is Cold and DealValue is 500 or more
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Cold"" && DealValue >= 500)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Remove every lead with LeadStatus Won from Leads
+Answer with only the Power Fx formula.","RemoveIf(Leads, LeadStatus = ""Won"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with CreatedDate in the last 3 days
+Answer with only the Power Fx formula.","Filter(Tickets, CreatedDate >= DateAdd(Today(), -3, TimeUnit.Days) && CreatedDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects where Stage is OnHold or Running
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""OnHold"" || Stage = ""Running"")",filter_or
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Remove every asset with Condition Good from Assets
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Good"")",removeif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show the top 7 Orders by Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 7)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Change Condition to Good for all Assets where Condition is Retired
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Retired"", {Condition: ""Good""})",updateif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Remove every invoice with PaymentStatus Draft from Invoices
+Answer with only the Power Fx formula.","RemoveIf(Invoices, PaymentStatus = ""Draft"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Change Status to New for all Tickets where Status is Active
+Answer with only the Power Fx formula.","UpdateIf(Tickets, Status = ""Active"", {Status: ""New""})",updateif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: How many Products have Category Toys?
+Answer with only the Power Fx formula.","CountRows(Filter(Products, Category = ""Toys""))",count
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Add a lead to Leads: CompanyName is Zenith, DealValue is 1000
+Answer with only the Power Fx formula.","Patch(Leads, Defaults(Leads), {CompanyName: ""Zenith"", DealValue: 1000})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets with Condition either Retired or Spare
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Retired"" || Condition = ""Spare"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add up Amount for Cancelled Orders (column Status)
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Cancelled""), Amount)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Repair Assets (column Condition) with Cost at least 500
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Repair"" && Cost >= 500)",filter_two
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Mark the employee selected in galMain as HR (column Department of Employees)
+Answer with only the Power Fx formula.","Patch(Employees, galMain.Selected, {Department: ""HR""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Add a product to Products: ProductName is Chair, Price is 1000
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Chair"", Price: 1000})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Find the first invoice where VendorName is Initech
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Initech"")",lookup
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders where CustomerName starts with the text in txtSearch
+Answer with only the Power Fx formula.","Filter(Orders, StartsWith(CustomerName, txtSearch.Text))",starts
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Remove every ticket with Status New from Tickets
+Answer with only the Power Fx formula.","RemoveIf(Tickets, Status = ""New"")",removeif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Delete all Orders where Status is Pending
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Pending"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees where Salary is more than 100
+Answer with only the Power Fx formula.","Filter(Employees, Salary > 100)",filter_gt
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Label ThisItem as High when Amount exceeds 100, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 100, ""High"", ""Low"")",label
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where PriorityScore is more than 25000
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 25000)",filter_gt
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Days between today and the CreatedDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.CreatedDate, TimeUnit.Days)",daysleft
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: List distinct PaymentStatus in Invoices
+Answer with only the Power Fx formula.","Distinct(Invoices, PaymentStatus)",distinct
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get the 30 Assets with the highest Cost
+Answer with only the Power Fx formula.","FirstN(Sort(Assets, Cost, SortOrder.Descending), 30)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Save all Hot Leads (column LeadStatus) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Leads, LeadStatus = ""Hot""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show all Assets where Condition is Good
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Good"")",filter_eq
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get one ticket whose Title equals Network
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Network"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: What is the Price where ProductName is Mug in Products?
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Mug"").Price",lookup_col
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads with DealValue above 100
+Answer with only the Power Fx formula.","Filter(Leads, DealValue > 100)",filter_gt
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the 5 Leads with the highest DealValue
+Answer with only the Power Fx formula.","FirstN(Sort(Leads, DealValue, SortOrder.Descending), 5)",top
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: How many Products have Category Grocery?
+Answer with only the Power Fx formula.","CountRows(Filter(Products, Category = ""Grocery""))",count
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Create a new asset with AssetName Monitor and Cost 100
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Monitor"", Cost: 100})",create
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where LeadStatus is Cold and DealValue is 100 or more
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Cold"" && DealValue >= 100)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets where Condition is Retired or Repair
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Retired"" || Condition = ""Repair"")",filter_or
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Delete the selected item of galMain from Assets
+Answer with only the Power Fx formula.","Remove(Assets, galMain.Selected)",remove_sel
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show the top 5 Products by Price
+Answer with only the Power Fx formula.","FirstN(Sort(Products, Price, SortOrder.Descending), 5)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Add a ticket to Tickets: Title is Login, PriorityScore is 5000
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Login"", PriorityScore: 5000})",create
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Pending Orders (column Status) with Amount at least 500
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Pending"" && Amount >= 500)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Create a new project with ProjectName Comet and Budget 10
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Comet"", Budget: 10})",create
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with Salary above 10
+Answer with only the Power Fx formula.","Filter(Employees, Salary > 10)",filter_gt
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Find the first order where CustomerName is Adatum
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Adatum"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Change Category to Toys for all Products where Category is Grocery
+Answer with only the Power Fx formula.","UpdateIf(Products, Category = ""Grocery"", {Category: ""Toys""})",updateif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the 3 Products with the highest Price
+Answer with only the Power Fx formula.","FirstN(Sort(Products, Price, SortOrder.Descending), 3)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Make one comma separated string of Title from Tickets
+Answer with only the Power Fx formula.","Concat(Tickets, Title, "", "")",concat
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Bulk update Projects: Stage Planning becomes Done
+Answer with only the Power Fx formula.","UpdateIf(Projects, Stage = ""Planning"", {Stage: ""Done""})",updateif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Load Employees with Department Sales into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Employees, Department = ""Sales""))",collect
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Filter Leads where CompanyName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Leads, txtSearch.Text in CompanyName)",search
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets with Status either Closed or Active
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Closed"" || Status = ""Active"")",filter_or
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Create a new invoice with VendorName Umbrella and Total 50
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Umbrella"", Total: 50})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Label ThisItem as High when Budget exceeds 50, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Budget > 50, ""High"", ""Low"")",label
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads with LeadStatus either Warm or Won
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Warm"" || LeadStatus = ""Won"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Save all Cold Leads (column LeadStatus) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Leads, LeadStatus = ""Cold""))",collect
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Average Cost of all Assets
+Answer with only the Power Fx formula.","Average(Assets, Cost)",avg
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Planning Projects (column Stage) with Budget at least 50
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Planning"" && Budget >= 50)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Count Leads where LeadStatus is Cold
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Cold""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add up Budget for OnHold Projects (column Stage)
+Answer with only the Power Fx formula.","Sum(Filter(Projects, Stage = ""OnHold""), Budget)",sum
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Change Department to IT for all Employees where Department is HR
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""HR"", {Department: ""IT""})",updateif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Total Total of Invoices where PaymentStatus is Paid
+Answer with only the Power Fx formula.","Sum(Filter(Invoices, PaymentStatus = ""Paid""), Total)",sum
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Delete all Tickets where Status is Active
+Answer with only the Power Fx formula.","RemoveIf(Tickets, Status = ""Active"")",removeif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the Orders with Status equal to Pending
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Pending"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: What is the mean Total in Invoices?
+Answer with only the Power Fx formula.","Average(Invoices, Total)",avg
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: How many Invoices have PaymentStatus Draft?
+Answer with only the Power Fx formula.","CountRows(Filter(Invoices, PaymentStatus = ""Draft""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: How many days from today until galMain.Selected LaunchDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.LaunchDate, TimeUnit.Days)",daysleft
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Sort Leads by DealValue from high to low
+Answer with only the Power Fx formula.","Sort(Leads, DealValue, SortOrder.Descending)",sort
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Load Projects with Stage Done into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Projects, Stage = ""Done""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Days between today and the OrderDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.OrderDate, TimeUnit.Days)",daysleft
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the 10 Tickets with the highest PriorityScore
+Answer with only the Power Fx formula.","FirstN(Sort(Tickets, PriorityScore, SortOrder.Descending), 10)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: What is the mean Cost in Assets?
+Answer with only the Power Fx formula.","Average(Assets, Cost)",avg
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get one employee whose FullName equals Asha
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Asha"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Price of the product named Chair in ProductName
+Answer with only the Power Fx formula.","LookUp(Products, ProductName = ""Chair"").Price",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Remove every order with Status Shipped from Orders
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Shipped"")",removeif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads with LeadStatus either Hot or Cold
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"" || LeadStatus = ""Cold"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Total Amount of Orders where Status is Open
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Open""), Amount)",sum
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Show Orders with Amount above 25000
+Answer with only the Power Fx formula.","Filter(Orders, Amount > 25000)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Set Condition to Retired for the selected item of galMain in Assets
+Answer with only the Power Fx formula.","Patch(Assets, galMain.Selected, {Condition: ""Retired""})",update
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Average DealValue of all Leads
+Answer with only the Power Fx formula.","Average(Leads, DealValue)",avg
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show all Employees where Department is Sales
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Sales"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Overdue Invoices (column PaymentStatus) with Total at least 5000
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"" && Total >= 5000)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Change LeadStatus to Hot for all Leads where LeadStatus is Cold
+Answer with only the Power Fx formula.","UpdateIf(Leads, LeadStatus = ""Cold"", {LeadStatus: ""Hot""})",updateif
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Count Projects where Stage is Running
+Answer with only the Power Fx formula.","CountRows(Filter(Projects, Stage = ""Running""))",count
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Mark the asset selected in galMain as Spare (column Condition of Assets)
+Answer with only the Power Fx formula.","Patch(Assets, galMain.Selected, {Condition: ""Spare""})",update
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects where Stage is Planning or Done
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Planning"" || Stage = ""Done"")",filter_or
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: If Budget of ThisItem is above 10 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Budget > 10, ""High"", ""Low"")",label
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Change Category to Grocery for all Products where Category is Books
+Answer with only the Power Fx formula.","UpdateIf(Products, Category = ""Books"", {Category: ""Grocery""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get the DealValue of the lead named Summit in CompanyName
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Summit"").DealValue",lookup_col
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Label ThisItem as High when PriorityScore exceeds 5000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.PriorityScore > 5000, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders whose OrderDate is within the past 10 days
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate >= DateAdd(Today(), -10, TimeUnit.Days) && OrderDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the 7 Tickets with the highest PriorityScore
+Answer with only the Power Fx formula.","FirstN(Sort(Tickets, PriorityScore, SortOrder.Descending), 7)",top
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show all Tickets where Status is Closed
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Closed"")",filter_eq
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Order Products by Price descending
+Answer with only the Power Fx formula.","Sort(Products, Price, SortOrder.Descending)",sort
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the 5 Orders with the highest Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 5)",top
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Find the first employee where FullName is Asha
+Answer with only the Power Fx formula.","LookUp(Employees, FullName = ""Asha"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Remove every product with Category Books from Products
+Answer with only the Power Fx formula.","RemoveIf(Products, Category = ""Books"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Change Department to HR for all Employees where Department is Finance
+Answer with only the Power Fx formula.","UpdateIf(Employees, Department = ""Finance"", {Department: ""HR""})",updateif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Count Orders where Status is Pending
+Answer with only the Power Fx formula.","CountRows(Filter(Orders, Status = ""Pending""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Load Tickets with Status Resolved into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Tickets, Status = ""Resolved""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: If Salary of ThisItem is above 100 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Salary > 100, ""High"", ""Low"")",label
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Count Orders where Status is Shipped
+Answer with only the Power Fx formula.","CountRows(Filter(Orders, Status = ""Shipped""))",count
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Join all ProjectName values of Projects with commas
+Answer with only the Power Fx formula.","Concat(Projects, ProjectName, "", "")",concat
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Delete the selected item of galMain from Projects
+Answer with only the Power Fx formula.","Remove(Projects, galMain.Selected)",remove_sel
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Bulk update Assets: Condition Repair becomes Good
+Answer with only the Power Fx formula.","UpdateIf(Assets, Condition = ""Repair"", {Condition: ""Good""})",updateif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Total PriorityScore of Tickets where Status is Active
+Answer with only the Power Fx formula.","Sum(Filter(Tickets, Status = ""Active""), PriorityScore)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: What is the mean Price in Products?
+Answer with only the Power Fx formula.","Average(Products, Price)",avg
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get one order whose CustomerName equals Northwind
+Answer with only the Power Fx formula.","LookUp(Orders, CustomerName = ""Northwind"")",lookup
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Assets where Condition is Spare or Good
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Spare"" || Condition = ""Good"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Closed Tickets (column Status) with PriorityScore at least 500
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Closed"" && PriorityScore >= 500)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: What is the Cost where AssetName is Monitor in Assets?
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Monitor"").Cost",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: List distinct Category in Products
+Answer with only the Power Fx formula.","Distinct(Products, Category)",distinct
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Search Employees by FullName using txtSearch
+Answer with only the Power Fx formula.","Filter(Employees, txtSearch.Text in FullName)",search
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: What is the mean PriorityScore in Tickets?
+Answer with only the Power Fx formula.","Average(Tickets, PriorityScore)",avg
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Delete all Projects where Stage is OnHold
+Answer with only the Power Fx formula.","RemoveIf(Projects, Stage = ""OnHold"")",removeif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Delete all Leads where LeadStatus is Hot
+Answer with only the Power Fx formula.","RemoveIf(Leads, LeadStatus = ""Hot"")",removeif
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: How many days from today until galMain.Selected OrderDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.OrderDate, TimeUnit.Days)",daysleft
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the Orders with Status equal to Shipped
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get one invoice whose VendorName equals Initech
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Initech"")",lookup
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show all Invoices where PaymentStatus is Draft
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Draft"")",filter_eq
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees whose JoinDate is within the past 5 days
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate >= DateAdd(Today(), -5, TimeUnit.Days) && JoinDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: How many Tickets have Status Closed?
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""Closed""))",count
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees with Department either Finance or HR
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""Finance"" || Department = ""HR"")",filter_or
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get one invoice whose VendorName equals Globex
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Globex"")",lookup
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: If Budget of ThisItem is above 500 show High, otherwise Low
+Answer with only the Power Fx formula.","If(ThisItem.Budget > 500, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: How many Invoices have PaymentStatus Overdue?
+Answer with only the Power Fx formula.","CountRows(Filter(Invoices, PaymentStatus = ""Overdue""))",count
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices where PaymentStatus is Paid and Total is 50 or more
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Paid"" && Total >= 50)",filter_two
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Set Status to New for the selected item of galMain in Tickets
+Answer with only the Power Fx formula.","Patch(Tickets, galMain.Selected, {Status: ""New""})",update
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Add up Amount for Pending Orders (column Status)
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Pending""), Amount)",sum
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Delete all Orders where Status is Shipped
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Shipped"")",removeif
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Mark the invoice selected in galMain as Overdue (column PaymentStatus of Invoices)
+Answer with only the Power Fx formula.","Patch(Invoices, galMain.Selected, {PaymentStatus: ""Overdue""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Remove the product chosen in galMain from Products
+Answer with only the Power Fx formula.","Remove(Products, galMain.Selected)",remove_sel
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Bulk update Tickets: Status Active becomes Closed
+Answer with only the Power Fx formula.","UpdateIf(Tickets, Status = ""Active"", {Status: ""Closed""})",updateif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets with Condition either Spare or Retired
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Spare"" || Condition = ""Retired"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: How many Products have Category Electronics?
+Answer with only the Power Fx formula.","CountRows(Filter(Products, Category = ""Electronics""))",count
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Save all Repair Assets (column Condition) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Assets, Condition = ""Repair""))",collect
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Hot Leads (column LeadStatus) with DealValue at least 500
+Answer with only the Power Fx formula.","Filter(Leads, LeadStatus = ""Hot"" && DealValue >= 500)",filter_two
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Change Status to Shipped for all Orders where Status is Cancelled
+Answer with only the Power Fx formula.","UpdateIf(Orders, Status = ""Cancelled"", {Status: ""Shipped""})",updateif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where DealValue is more than 50
+Answer with only the Power Fx formula.","Filter(Leads, DealValue > 50)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects with Stage either Done or Planning
+Answer with only the Power Fx formula.","Filter(Projects, Stage = ""Done"" || Stage = ""Planning"")",filter_or
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Delete all Assets where Condition is Good
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Good"")",removeif
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads whose ContactDate is within the past 10 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -10, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: What is the Cost where AssetName is Scanner in Assets?
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Scanner"").Cost",lookup_col
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Delete all Employees where Department is IT
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""IT"")",removeif
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Label ThisItem as High when Price exceeds 500, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Price > 500, ""High"", ""Low"")",label
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Add a project to Projects: ProjectName is Beacon, Budget is 5000
+Answer with only the Power Fx formula.","Patch(Projects, Defaults(Projects), {ProjectName: ""Beacon"", Budget: 5000})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show all Products where Category is Toys
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Toys"")",filter_eq
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Label ThisItem as High when Budget exceeds 10, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Budget > 10, ""High"", ""Low"")",label
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Save all Spare Assets (column Condition) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Assets, Condition = ""Spare""))",collect
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Filter Products where ProductName contains the text typed in txtSearch
+Answer with only the Power Fx formula.","Filter(Products, txtSearch.Text in ProductName)",search
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders with Status either Shipped or Pending
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Shipped"" || Status = ""Pending"")",filter_or
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Condition is Retired and Cost is 100 or more
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Retired"" && Cost >= 100)",filter_two
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Remove the lead chosen in galMain from Leads
+Answer with only the Power Fx formula.","Remove(Leads, galMain.Selected)",remove_sel
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Count Assets where Condition is Retired
+Answer with only the Power Fx formula.","CountRows(Filter(Assets, Condition = ""Retired""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets where Status is Active or Closed
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"" || Status = ""Closed"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products where Category is Electronics or Books
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Electronics"" || Category = ""Books"")",filter_or
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders with Status either Open or Cancelled
+Answer with only the Power Fx formula.","Filter(Orders, Status = ""Open"" || Status = ""Cancelled"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show an error notification if txtName is empty, else go to scrDone
+Answer with only the Power Fx formula.","If(IsBlank(txtName.Text), Notify(""Name is required"", NotificationType.Error), Navigate(scrDone))",blank
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Highest Cost in Assets
+Answer with only the Power Fx formula.","Max(Assets, Cost)",max
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products whose LaunchDate is within the past 10 days
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate >= DateAdd(Today(), -10, TimeUnit.Days) && LaunchDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices where PaymentStatus is Overdue or Draft
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Overdue"" || PaymentStatus = ""Draft"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Find the first ticket where Title is Network
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Network"")",lookup
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Load Orders with Status Shipped into colData, replacing its contents
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Orders, Status = ""Shipped""))",collect
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Show Leads with ContactDate in the last 30 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -30, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Add up Total for Overdue Invoices (column PaymentStatus)
+Answer with only the Power Fx formula.","Sum(Filter(Invoices, PaymentStatus = ""Overdue""), Total)",sum
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders whose OrderDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Orders, OrderDate >= DateAdd(Today(), -3, TimeUnit.Days) && OrderDate <= Today())",lastdays
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Count Invoices where PaymentStatus is Paid
+Answer with only the Power Fx formula.","CountRows(Filter(Invoices, PaymentStatus = ""Paid""))",count
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products with LaunchDate in the last 10 days
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate >= DateAdd(Today(), -10, TimeUnit.Days) && LaunchDate <= Today())",lastdays
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Find the first project where ProjectName is Atlas
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Atlas"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get the Products with Category equal to Grocery
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Grocery"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show the top 5 Invoices by Total
+Answer with only the Power Fx formula.","FirstN(Sort(Invoices, Total, SortOrder.Descending), 5)",top
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: How many days from today until galMain.Selected ContactDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.ContactDate, TimeUnit.Days)",daysleft
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees where Department is IT and Salary is 1000 or more
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""IT"" && Salary >= 1000)",filter_two
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: What is the Total where VendorName is Initech in Invoices?
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Initech"").Total",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products with Category either Grocery or Electronics
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Grocery"" || Category = ""Electronics"")",filter_or
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products whose LaunchDate has already passed
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate < Today())",overdue
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get Orders where Amount is more than 10
+Answer with only the Power Fx formula.","Filter(Orders, Amount > 10)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: List distinct Stage in Projects
+Answer with only the Power Fx formula.","Distinct(Projects, Stage)",distinct
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show Spare Assets (column Condition) with Cost at least 50
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Spare"" && Cost >= 50)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Order Projects by Budget descending
+Answer with only the Power Fx formula.","Sort(Projects, Budget, SortOrder.Descending)",sort
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees where Department is HR and Salary is 5000 or more
+Answer with only the Power Fx formula.","Filter(Employees, Department = ""HR"" && Salary >= 5000)",filter_two
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Show Invoices where PaymentStatus is Draft or Unpaid
+Answer with only the Power Fx formula.","Filter(Invoices, PaymentStatus = ""Draft"" || PaymentStatus = ""Unpaid"")",filter_or
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: How many Leads have LeadStatus Hot?
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Hot""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Count Tickets where Status is Resolved
+Answer with only the Power Fx formula.","CountRows(Filter(Tickets, Status = ""Resolved""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get Tickets where Status is Active and PriorityScore is 50 or more
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Active"" && PriorityScore >= 50)",filter_two
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Show Projects with StartDate in the last 10 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -10, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get one ticket whose Title equals Login
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Login"")",lookup
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Search Tickets by Title using txtSearch
+Answer with only the Power Fx formula.","Filter(Tickets, txtSearch.Text in Title)",search
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads where DealValue is more than 500
+Answer with only the Power Fx formula.","Filter(Leads, DealValue > 500)",filter_gt
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Mark the employee selected in galMain as IT (column Department of Employees)
+Answer with only the Power Fx formula.","Patch(Employees, galMain.Selected, {Department: ""IT""})",update
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: How many days from today until galMain.Selected PurchaseDate?
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.PurchaseDate, TimeUnit.Days)",daysleft
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Count Products where Category is Toys
+Answer with only the Power Fx formula.","CountRows(Filter(Products, Category = ""Toys""))",count
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Total Amount of Orders where Status is Cancelled
+Answer with only the Power Fx formula.","Sum(Filter(Orders, Status = ""Cancelled""), Amount)",sum
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Cost is more than 10
+Answer with only the Power Fx formula.","Filter(Assets, Cost > 10)",filter_gt
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Delete the selected item of galMain from Invoices
+Answer with only the Power Fx formula.","Remove(Invoices, galMain.Selected)",remove_sel
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Save all Cancelled Orders (column Status) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Orders, Status = ""Cancelled""))",collect
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Get Employees whose JoinDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Employees, JoinDate >= DateAdd(Today(), -3, TimeUnit.Days) && JoinDate <= Today())",lastdays
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Mark the employee selected in galMain as Finance (column Department of Employees)
+Answer with only the Power Fx formula.","Patch(Employees, galMain.Selected, {Department: ""Finance""})",update
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Mark the lead selected in galMain as Hot (column LeadStatus of Leads)
+Answer with only the Power Fx formula.","Patch(Leads, galMain.Selected, {LeadStatus: ""Hot""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Create a new product with ProductName Lamp and Price 10
+Answer with only the Power Fx formula.","Patch(Products, Defaults(Products), {ProductName: ""Lamp"", Price: 10})",create
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get Projects whose StartDate is within the past 5 days
+Answer with only the Power Fx formula.","Filter(Projects, StartDate >= DateAdd(Today(), -5, TimeUnit.Days) && StartDate <= Today())",lastdays
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: How many Orders have Status Cancelled?
+Answer with only the Power Fx formula.","CountRows(Filter(Orders, Status = ""Cancelled""))",count
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Show Tickets with PriorityScore above 25000
+Answer with only the Power Fx formula.","Filter(Tickets, PriorityScore > 25000)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Days between today and the PurchaseDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.PurchaseDate, TimeUnit.Days)",daysleft
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Add up Salary for Sales Employees (column Department)
+Answer with only the Power Fx formula.","Sum(Filter(Employees, Department = ""Sales""), Salary)",sum
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get Leads whose ContactDate is within the past 3 days
+Answer with only the Power Fx formula.","Filter(Leads, ContactDate >= DateAdd(Today(), -3, TimeUnit.Days) && ContactDate <= Today())",lastdays
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Remove the asset chosen in galMain from Assets
+Answer with only the Power Fx formula.","Remove(Assets, galMain.Selected)",remove_sel
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Get one lead whose CompanyName equals Orbit
+Answer with only the Power Fx formula.","LookUp(Leads, CompanyName = ""Orbit"")",lookup
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Books Products (column Category) with Price at least 50
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Books"" && Price >= 50)",filter_two
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show the top 10 Assets by Cost
+Answer with only the Power Fx formula.","FirstN(Sort(Assets, Cost, SortOrder.Descending), 10)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Add a asset to Assets: AssetName is Scanner, Cost is 50
+Answer with only the Power Fx formula.","Patch(Assets, Defaults(Assets), {AssetName: ""Scanner"", Cost: 50})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: What is the Total where VendorName is Umbrella in Invoices?
+Answer with only the Power Fx formula.","LookUp(Invoices, VendorName = ""Umbrella"").Total",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products where LaunchDate is before today
+Answer with only the Power Fx formula.","Filter(Products, LaunchDate < Today())",overdue
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Label ThisItem as High when Amount exceeds 10, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Amount > 10, ""High"", ""Low"")",label
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Add a invoice to Invoices: VendorName is Acme, Total is 500
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Acme"", Total: 500})",create
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: List distinct Condition in Assets
+Answer with only the Power Fx formula.","Distinct(Assets, Condition)",distinct
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: What is the Budget where ProjectName is Comet in Projects?
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Comet"").Budget",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Order Orders by Amount descending
+Answer with only the Power Fx formula.","Sort(Orders, Amount, SortOrder.Descending)",sort
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: What is the Budget where ProjectName is Atlas in Projects?
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Atlas"").Budget",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Get Products with Category either Books or Toys
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Books"" || Category = ""Toys"")",filter_or
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Invoices whose VendorName begins with what is in txtSearch
+Answer with only the Power Fx formula.","Filter(Invoices, StartsWith(VendorName, txtSearch.Text))",starts
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: What is the Budget where ProjectName is Beacon in Projects?
+Answer with only the Power Fx formula.","LookUp(Projects, ProjectName = ""Beacon"").Budget",lookup_col
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Get the 30 Orders with the highest Amount
+Answer with only the Power Fx formula.","FirstN(Sort(Orders, Amount, SortOrder.Descending), 30)",top
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Highest Budget in Projects
+Answer with only the Power Fx formula.","Max(Projects, Budget)",max
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: What is the Cost where AssetName is Laptop in Assets?
+Answer with only the Power Fx formula.","LookUp(Assets, AssetName = ""Laptop"").Cost",lookup_col
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show Products where Category is Books or Toys
+Answer with only the Power Fx formula.","Filter(Products, Category = ""Books"" || Category = ""Toys"")",filter_or
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Create a new ticket with Title Printer and PriorityScore 10
+Answer with only the Power Fx formula.","Patch(Tickets, Defaults(Tickets), {Title: ""Printer"", PriorityScore: 10})",create
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Total Total of Invoices where PaymentStatus is Overdue
+Answer with only the Power Fx formula.","Sum(Filter(Invoices, PaymentStatus = ""Overdue""), Total)",sum
+"Table: Leads(CompanyName, DealValue, ContactDate, LeadStatus)
+Request: Count Leads where LeadStatus is Hot
+Answer with only the Power Fx formula.","CountRows(Filter(Leads, LeadStatus = ""Hot""))",count
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Label ThisItem as High when Total exceeds 25000, else Low
+Answer with only the Power Fx formula.","If(ThisItem.Total > 25000, ""High"", ""Low"")",label
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Sort Employees by Salary from high to low
+Answer with only the Power Fx formula.","Sort(Employees, Salary, SortOrder.Descending)",sort
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the Tickets with Status equal to Resolved
+Answer with only the Power Fx formula.","Filter(Tickets, Status = ""Resolved"")",filter_eq
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Get Invoices where Total is more than 25000
+Answer with only the Power Fx formula.","Filter(Invoices, Total > 25000)",filter_gt
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Mark the project selected in galMain as OnHold (column Stage of Projects)
+Answer with only the Power Fx formula.","Patch(Projects, galMain.Selected, {Stage: ""OnHold""})",update
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Show Employees with Salary above 100
+Answer with only the Power Fx formula.","Filter(Employees, Salary > 100)",filter_gt
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Total PriorityScore of Tickets where Status is New
+Answer with only the Power Fx formula.","Sum(Filter(Tickets, Status = ""New""), PriorityScore)",sum
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Days between today and the LaunchDate of the selected item in galMain
+Answer with only the Power Fx formula.","DateDiff(Today(), galMain.Selected.LaunchDate, TimeUnit.Days)",daysleft
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Show the top 30 Products by Price
+Answer with only the Power Fx formula.","FirstN(Sort(Products, Price, SortOrder.Descending), 30)",top
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Get Assets where Cost is more than 50
+Answer with only the Power Fx formula.","Filter(Assets, Cost > 50)",filter_gt
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Show all Assets where Condition is Retired
+Answer with only the Power Fx formula.","Filter(Assets, Condition = ""Retired"")",filter_eq
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Set Stage to Done for the selected item of galMain in Projects
+Answer with only the Power Fx formula.","Patch(Projects, galMain.Selected, {Stage: ""Done""})",update
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Join all ProductName values of Products with commas
+Answer with only the Power Fx formula.","Concat(Products, ProductName, "", "")",concat
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Get the 5 Projects with the highest Budget
+Answer with only the Power Fx formula.","FirstN(Sort(Projects, Budget, SortOrder.Descending), 5)",top
+"Table: Invoices(VendorName, Total, DueDate, PaymentStatus)
+Request: Create a new invoice with VendorName Umbrella and Total 1000
+Answer with only the Power Fx formula.","Patch(Invoices, Defaults(Invoices), {VendorName: ""Umbrella"", Total: 1000})",create
+"Table: Products(ProductName, Price, LaunchDate, Category)
+Request: Save all Toys Products (column Category) into collection colData
+Answer with only the Power Fx formula.","ClearCollect(colData, Filter(Products, Category = ""Toys""))",collect
+"Table: Orders(CustomerName, Amount, OrderDate, Status)
+Request: Remove every order with Status Pending from Orders
+Answer with only the Power Fx formula.","RemoveIf(Orders, Status = ""Pending"")",removeif
+"Table: Assets(AssetName, Cost, PurchaseDate, Condition)
+Request: Delete all Assets where Condition is Retired
+Answer with only the Power Fx formula.","RemoveIf(Assets, Condition = ""Retired"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Delete the selected item of galMain from Tickets
+Answer with only the Power Fx formula.","Remove(Tickets, galMain.Selected)",remove_sel
+"Table: Projects(ProjectName, Budget, StartDate, Stage)
+Request: Delete all Projects where Stage is Done
+Answer with only the Power Fx formula.","RemoveIf(Projects, Stage = ""Done"")",removeif
+"Table: Employees(FullName, Salary, JoinDate, Department)
+Request: Remove every employee with Department Finance from Employees
+Answer with only the Power Fx formula.","RemoveIf(Employees, Department = ""Finance"")",removeif
+"Table: Tickets(Title, PriorityScore, CreatedDate, Status)
+Request: Get the PriorityScore of the ticket named Email in Title
+Answer with only the Power Fx formula.","LookUp(Tickets, Title = ""Email"").PriorityScore",lookup_col
