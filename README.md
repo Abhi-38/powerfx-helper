@@ -39,7 +39,7 @@ python evaluate.py Qwen/Qwen3.5-4B                          # base model
 python evaluate.py Qwen/Qwen3.5-4B abhism/powerfx-helper    # fine-tuned model
 ```
 
-Each command prints hits out of 86. A formula counts as correct only if it matches the reference after whitespace is removed.
+Run it on a GPU; on CPU it takes hours. Each command prints hits out of 86. A formula counts as correct only if it matches the reference after whitespace is removed.
 
 ## Results
 
@@ -55,6 +55,7 @@ Training loss fell to near zero within about 20 steps and the eval set used in t
 ## Limitations
 
 - Template data and a limited set of operations. Expect weaker results on unseen functions or phrasing.
+- The training data is skewed toward `Filter` formulas (638 of 1,429). Functions such as `Switch`, `With` and `Collect` do not appear in it.
 - English only.
 - Formulas are compared as text. They are not compiled or executed in Power Apps, and exact match counts equivalent formulas written differently as wrong.
 - Check delegation warnings before using a formula on large data sources.
