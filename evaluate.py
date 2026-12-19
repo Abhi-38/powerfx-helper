@@ -2,10 +2,10 @@
 Usage: python evaluate.py <model id or folder> [adapter id or folder]"""
 import csv, re, sys
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForImageTextToText, AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained(sys.argv[1])
-model = AutoModelForCausalLM.from_pretrained(sys.argv[1], torch_dtype="auto", device_map="auto")
+model = AutoModelForImageTextToText.from_pretrained(sys.argv[1], torch_dtype="auto", device_map="auto")
 if len(sys.argv) > 2:
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, sys.argv[2])
